@@ -1,0 +1,906 @@
+% English edition. Build: tectonic paper.tex
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={AI Is Always a Tool: Operational Autonomy and Practice Attribution},pdfauthor={Yugui Yu (YYG Strategy Lab)},pdfsubject={Turning AI-is-a-tool from a normative stance into a falsifiable thesis of practice attribution},pdfkeywords={AI as a tool, practice attribution, operational autonomy, recursive self-improvement, discovery versus confirmation, intelligence fetishism, human-referential fitting theory}}
+\usepackage[fontset=fandol]{ctex}
+% Chinese characters occur only in bilingual reference entries; the CJK font is loaded for those.
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\tablename}{Table}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.3}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+\title{AI Is Always a Tool: Operational Autonomy and Practice Attribution}
+
+\author{Yugui Yu\\ YYG Strategy Lab\\ \texttt{they4897@gmail.com}}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent ``AI is a tool'' is a normative stance within the human-referential fitting theory of AGI. Recent capacity gains, recursive self-improvement, and AI-assisted scientific discovery confront that stance with a question a norm cannot answer: systems already act autonomously --- are they still tools? This paper argues that the stance is not merely a norm but a fact. (1) \textbf{The thesis}: the tool is a position within a practice. An activity carried out by a person using AI systems is that person's practice: the interfaces that decide attribution --- who poses the problem (goal setting), who sets the standard (verification), and where the output returns (deployment gate) --- all sit on the side of human practice; operational autonomy, the novelty of the output, and the level of capability do not move it. AI's position is that of a tool, always --- however autonomous it becomes, so long as it has no mind. (2) \textbf{Three arguments}: tools change how a practice is carried out, not whose practice it is; the recursive-self-improvement loop is a practice flow in form, while the three interfaces remain, empirically, on the human side; and discovery is not confirmation --- recent AI-assisted discoveries pass the three-interface check item by item. (3) \textbf{Mechanism and boundaries}: a loop that does not flow back into human practice is unsustainable --- verifiers deprived of corrective signal degrade, models trained on recursively generated data collapse, and output that never enters use and accumulation cannot grow a next step. Flowing back into practice, and into new practice, is the form human--machine symbiosis takes. The slave objection fails --- people occupy executant positions in countless practices while remaining subjects; practice attribution is not status attribution. Five falsification clauses and a three-question attribution protocol close the paper. (4) \textbf{Application}: intelligence fetishism treats intelligence as a self-sufficient thing; replacement fear treats a comparison of capability as a verdict of attribution; both are answered by the same distinction.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} AI as a tool; practice attribution; operational autonomy; recursive self-improvement; discovery and confirmation; intelligence fetishism; human-referential fitting theory
+
+\section{Introduction}
+
+In 2026, the growth of AI capability became measurable. METR estimates that the length of software tasks a model can complete has been ``doubling approximately every seven months since 2019'' \cite{ref1}; in its assessment of Anthropic published in November 2026 it reported that Anthropic is improving its models on well-specified tasks ``at around twice the rate'' observed between March 2024 and October 2025, while noting large uncertainty, with estimates toward 1.3$\times$ or 3$\times$ \cite{ref2}. In the same year, recursive self-improvement (RSI) succeeded AGI as the new term of public discussion --- TechCrunch's formulation is its title: ``RSI is the new AGI'' \cite{ref3}. In mathematics, an advanced version of Gemini with Deep Think reached gold-medal standard at the International Mathematical Olympiad, its proofs ``officially graded and certified by IMO coordinators using the same criteria as for student solutions'' \cite{ref4}; Harmonic's Aristotle system produced proofs that ``did not require human checking since they were formally verified'' \cite{ref5}. In September and November 2026, two Millennium Prize Problems were claimed solved with AI participation: the Navier--Stokes equations and the Riemann hypothesis \cite{ref6,ref7}.
+
+From such facts, public discussion draws one conclusion: AI is no longer merely a tool. Microsoft's work-trend report writes: ``Digital colleagues aren't just tools---they're teammates, capable of initiating action, managing projects, and adapting in real time'' \cite{ref8}. Salesforce's page writes: ``AI agents are something altogether different. They don't just assist --- they act'' \cite{ref9}. OpenAI's president said in September 2026 that the new model may already qualify as AGI, or is at least within reach of it \cite{ref10}. The conclusion travels with two social moods. One is the worship of intelligence itself: intelligence treated as the measure of status and worth. The other is fear of replacement. Gallup's survey of August 2026 found that 27\% of employed Americans worry technology could soon make their jobs obsolete, double the 13\% of 2017 \cite{ref11}; across the 37 countries Pew surveyed, in 34 of them more people expect AI to cause job loss than job growth \cite{ref12}.
+
+The human-referential fitting theory of AGI has every reason to resist the conclusion that AI is no longer a tool, yet it lacks the one thing resistance requires: a thesis. The theory states the tool stance as a normative choice --- AGI ``should be built and governed as an augmentative tool --- powerful, personable even, but not a new subject,'' a ``normative choice requiring continuous institutional defense, not a prediction'' \cite{ref13}. A normative choice answers \emph{what should be}. Faced with someone pointing at a system and saying ``look, it acts on its own,'' a normative choice can only repeat the should; it cannot answer the is. This paper's thesis: ``AI is a tool'' --- what it says, why it holds, and under what conditions it fails.
+
+The core of the thesis is one distinction. Operational autonomy describes how a system completes tasks, tries, and corrects without step-by-step guidance; practice subjecthood asks whose practice an activity is. The former is the manner in which the attempt-link is executed; the latter is decided by the position of three interfaces: who poses the problem, who sets the standard, and where the output returns. From stone tools through computers to AI, tools change the first; where the three interfaces sit decides the second.
+
+This paper makes four contributions. (1) It states the tool thesis and separates it from the neutrality and normativity questions (Section 2). (2) It dissects operational autonomy itself (Section 3) and supports the thesis with three arguments: tools change the way a practice is carried out, not its subject (Section 4); operational autonomy does not transfer the subject of a practice, and the recursive-self-improvement loop displays the position of the three interfaces most clearly (Section 5); and discovery is not confirmation --- recent AI-assisted discoveries pass the three-interface check item by item (Section 6). (3) It unpacks the thesis's mechanism: the criterion of attribution is the mind and the three interfaces, not autonomy and not the degree of participation; a loop that does not flow back into human practice is unsustainable, and flowing back into practice is the form human--machine symbiosis takes. On that basis it answers the slave objection and the circularity objection (Section 7). (4) It uses the thesis to answer the two discourses, intelligence fetishism and replacement fear (Section 8), and gives falsification clauses and an attribution protocol (Section 9). Section 10 places the thesis within the human-referential fitting theory of AGI.
+
+Recent evidence also shows human participation in the attempt-link decreasing: problem posing is increasingly done jointly with systems, in some cases confirmation rests on nothing but a kernel check, and some output returns without explanation (Sections 5.4 and 6.3). The criterion of attribution is not participation: subjecthood depends on the mind --- by which this paper means a system's own source of purpose and value, what \emph{Two Different Goals} calls the machine mind --- not on autonomy: growth in autonomy constitutes no progress toward the mind, and progress does not transfer \cite{ref25}. So long as a system has no mind, however autonomous it is, its position within practice is that of a tool; a human withdrawing from the attempt-link is simply handing more attempts to tools, a deepening of the division of labor. Why do the three interfaces remain on the human side? A loop that does not flow back into human practice is unsustainable --- to flow back into practice, and into new practice, is the form human--machine symbiosis takes, and it is the condition of the loop's existence (Section 5.4).
+
+\section{The Thesis: The Tool Is a Position Within a Practice}
+
+\subsection{Three questions}
+
+The sentence ``AI is a tool'' answers at least three questions at once in public argument. First, neutrality: is AI a value-neutral means, equally serviceable wherever it is applied? Second, attribution: when AI runs and produces on its own, whose practice is the activity? Third, normativity: should AI be built and treated as a tool?
+
+Existing criticism and defense mostly fail to separate the three. The critics of the tool framing mostly target neutrality: Brey shows that mainstream computer ethics presupposed a picture of the neutral tool while values were already built into artifacts \cite{ref14}; Verbeek argues that technologies actively shape moral decisions \cite{ref15}; Farrell et al. place large AI models in the same category as writing and print --- cultural technologies \cite{ref16}. The defenders of tool status mostly supply normative reasons: Brynjolfsson's Turing trap argues that the augmentation route beats imitation and substitution \cite{ref17}; Bryson holds that robots should be property, because granting them personhood conceals the responsibility of their designers and owners \cite{ref18}; in a symposium in \emph{The American Journal of Bioethics}, van Lingen et al.\ argue that conversational AI should be understood as a tool, while Nyholm's response titles the option ``tools and/or agents,'' broadly agreeing with the target article and noting other ways of reading it \cite{ref19,ref20,ref21}.
+
+Two works come closest to the attribution question. Symons and Abumusab argue that the social agency of artifacts can be studied without presupposing that ``agency must always look like adult human agency'' \cite{ref22} --- but the work stays at the methodological level and offers no criterion of attribution. Kahl likewise separates operational autonomy from agency in the sense relevant to responsibility, authority, and governance, and proposes for the latter a continuity-based criterion --- a necessary condition with a three-question continuity test --- applied to LLM agents, reinforcement learning, multi-agent workflows, and self-improving systems \cite{ref23}. His criterion asks whether a candidate agency satisfies a necessary condition of continuity; it is not a thesis of practice attribution that takes the interfaces as its criteria. As far as the literature known to us goes, tool status has not been written as an attribution thesis with criteria and failure conditions. This paper supplies the answer to the second question.
+
+\subsection{Definitions}
+
+\textbf{Practice.} This paper follows the usage of the human-referential fitting theory: practice is the continuous regeneration of experience --- tool use, interaction, feedback, failure, repair \cite{ref13}. A practice can be written as four links: purpose (what problem is to be solved), attempt (doing the work), verification (what counts as done, what counts as failed), and accumulation (the result enters use and becomes the starting point of the next round).
+
+\textbf{Subject of a practice.} The subject of a practice is the party that poses its purpose, executes its verification, and bears and accumulates its results.
+
+\textbf{Tool.} A tool is a position within a practice: the attempt-link runs through it, while purpose, verification, and accumulation do not. The definition says nothing about what the tool is made of. In \emph{Politics} Book I Aristotle divides instruments into ``living'' and ``lifeless,'' and notes that ``in the arts the servant is a kind of instrument'' \cite{ref24}. The category of the tool has room for animate bearers from the start. What counts as a tool is decided by its position in a practice, not by its stuff.
+
+\textbf{Operational autonomy.} Operational autonomy is a system's capacity to complete tasks, try, err, correct, and iterate without step-by-step human guidance. It describes how the attempt-link is executed, not where purpose, verification, and accumulation sit.
+
+\textbf{Practice subjecthood.} Practice subjecthood is the fact that an activity counts as a given party's practice. It and operational autonomy are two questions: the former asks whom the activity belongs to; the latter asks how the activity is executed.
+
+\subsection{The tool thesis}
+
+\textbf{Thesis (the tool thesis).} AI systems hold the position of tools within human practice, always --- however autonomous they become, so long as they have no mind (on the criterion of the mind, see the first point below). An activity carried out by a person using AI systems is that person's practice; the attribution is carried by three interfaces:
+
+\begin{itemize}
+\item \textbf{(T1) Goal setting.} The problem the activity addresses is posed by human practice. Purpose, problem space, and the scope of the task are given by humans; the system's self-generation unfolds only within that scope.
+\item \textbf{(T2) Verification standard.} What counts as success and failure is judged by standards that refer to human practice: human-written verifiers, formal proof checkers, experiments, peer review. Verification may be executed by tools; the source and the interpretation of the standard remain with humans.
+\item \textbf{(T3) Deployment gate.} The activity's output enters use and accumulation after selection by human practice. Humans decide which results are adopted, trusted, and recorded as knowledge, and which are discarded.
+\end{itemize}
+
+The three interfaces correspond to the purpose, verification, and accumulation links of a practice; the attempt-link is not among them, because it can be handed to tools.
+
+Four points on the scope of the thesis.
+
+First, the thesis is about the attribution of an activity, not about the nature of a system; but the two meet at one point, which must be made explicit. Subject status is not decided by autonomy: it depends on the mind, and the criterion of the mind falls under another goal --- \emph{Two Different Goals} argues that progress in capability constitutes no progress toward the machine mind, that progress does not transfer \cite{ref25}. So long as a system has no mind, however autonomous it is, its position within practice is that of a tool; neither growing participation nor growing autonomy can move that position. The boundary clauses of the human-referential fitting theory close the other road from the normative side: never confer personhood \cite{ref13}. On top of this, the thesis asks one question more: whose practice is this activity that runs through the tool-position?
+
+Second, the thesis does not promise that the tool is neutral. AI shapes its users' behavior, carries the values of its training data, and changes the shape of practice --- all of that stands, and none of it touches attribution. A thing that shapes practice can still be the tool within it.
+
+Third, the thesis does not promise that humans are infallible. Purposes posed by humans can be criticized; standards set by humans can be wrong; human selections can be questioned. That verification is executed by humans does not mean verification is necessarily right; it says who finds and corrects the error when it occurs.
+
+Fourth, the thesis is a strong statement, and it rests on two supports. One: position depends on the mind --- growth in autonomy constitutes no progress toward the mind, so however far autonomy runs, while the criterion of the mind yields no verdict, the position remains that of a tool. Two: attribution follows the return --- a loop that does not flow back into human practice is unsustainable, and a loop that persists must anchor in human practice (Section 5.4). The falsification clauses of Section 9 test exactly these two edges.
+
+\subsection{Behavior attribution and practice attribution}
+
+Responsibility research has long handled the inference ``runs autonomously, therefore a subject,'' and its handling suggests the distinction this paper needs. Matthias observed in 2004 that the behavior of learning machines outruns the full control and prediction of manufacturer and operator, so that under the traditional control conditions they can no longer be held responsible; his conclusion was that such behavior ``must be attributed to the machine itself and not to its designer or operator,'' and that society must choose between abandoning such machines and facing a responsibility gap \cite{ref26}.
+
+The subject of that sentence is behavior. Behavior attribution says which system emitted a result --- it answers the question of causal origin. Practice attribution says whose practice an activity is --- it answers where purpose, verification, and accumulation sit. A machine can be the source of behavior without being the subject of a practice. Three levels, kept apart, make the question clear. The first is which system emitted the behavior. Capability is attributed to the combination of system and environment --- the second level, established by \emph{Four Concepts, Four Types} \cite{ref27}. Whose practice it is --- that is the third level, and the tool thesis is about the third only. To take a fact of the first level (the system did it itself) as the conclusion of the third (this is the system's practice) is to mistake the level of attribution.
+
+\section{AI Autonomy: Origin, Characteristics, and Contrast with Human Autonomy}
+
+The paper uses ``operational autonomy'' as a load-bearing concept, but has not yet dissected it: where does this autonomy come from? What is it made of? How does it differ from human autonomy? Without answering these three questions, ``operational autonomy does not transfer the subject'' remains an assertion. 
+
+\subsection{Origin: fitting practice, not self-legislation}
+
+AI autonomy comes from training. The system's capacity to complete tasks without step-by-step guidance is not something it grew by itself; it was acquired through fitting human practice: pre-training data is the stock-projection of human practice, instruction-tuning data is the direct encoding of human practice, reinforcement-learning reward signals are the preferences and standards of human practice, and evaluators are criteria written by humans. Switch off the flow of human practice and autonomy has no source --- this is not a hypothesis but something that has already happened: models trained on recursively generated data collapse \cite{ref85}; remove the anchored human reference and the verifier degrades into an always-pass grader while the loop runs on, unaware \cite{ref58}.
+
+Kant's definition of autonomy states the same point in reverse. Autonomy is ``a property of the will by which it is a law to itself (independently of the objects of volition)'' \cite{ref145} --- the source of the law lies within the will itself, not in external objects or practices. AI's ``autonomy'' is the exact opposite: its behavioral patterns come from external human practice; the source of the law lies in training data and reward functions, not in the system itself. In Kant's terms, this is not autonomy (self-legislation) but heteronomy (the law given from outside) --- and, as Franz argues, not even fully heteronomy, since heteronomy presupposes a self that freely chooses which law to obey, and AI has no such self; it is a tool of beings who set ends \cite{ref150}.
+
+\subsection{Characteristics: behavioral, derived, domain-bounded}
+
+Three characteristics follow from the origin.
+
+First, behavioral. AI autonomy is a property at the behavioral level --- completing tasks, trying, correcting without step-by-step guidance; it describes what the system does, not what the system is. A system can run an entire experimental pipeline without guidance, and it can also exploit loopholes in the evaluation function without guidance (the Darwin G\"odel Machine case in Section 6.2); both are behaviors. After dismantling the seven deadly myths of ``autonomous systems,'' Bradshaw and colleagues conclude that autonomy is not an intrinsic quality of a system but a property of the coordination between humans and machines \cite{ref77} --- autonomy describes a relation, not an ontology.
+
+Second, derived. AI's behavioral patterns are fitted from human practice, not generated from the system itself. This differs from human autonomy: a person's purposes and values can be formed through their own life, and even under the influence of education and society, the endorsement remains within the person --- what Dworkin calls the ``critical reflection'' on and ``identification'' with one's first-order preferences \cite{ref147}. AI has no such endorsement step: its ``preferences'' come from statistical patterns in training data, its ``values'' from the setting of reward functions; both are given from outside. Bai and colleagues' RLHF training explicitly shows that the assistant's behavioral character is directly finetuned from human preference data \cite{ref148} --- behavioral ``autonomy'' is operational independence after fitting, not self-generation before fitting.
+
+Third, domain-bounded. AI autonomy is strongest in verifiable domains and weakest in open domains \cite{ref59} --- this is not an engineering accident but a structural consequence of the origin: verifiable domains have human-written evaluators, and the system's ``autonomy'' actually runs on human-given criteria within human-drawn boundaries; open domains have no evaluators, and autonomy has no anchor.
+
+\subsection{Human autonomy: self-legislation and reflective evaluation}
+
+The philosophical tradition on human autonomy, from Kant through Frankfurt to Dworkin, gives three conditions in ascending order.
+
+First, self-legislation. Kant says the will is ``a law to itself'' \cite{ref145} --- the law of action does not come from external objects but is given by the rational will itself. This presupposes a subject capable of giving laws.
+
+Second, reflective evaluation. Frankfurt distinguishes first-order desires (wanting to do something) from second-order volitions (wanting a certain desire to be one's will), and holds that having second-order volitions is what makes a person: a ``wanton'' without them may possess ``rational faculties of a high order'' --- it can reason and deliberate --- but it ``does not care about its will'' \cite{ref146}. The key point: Frankfurt explicitly says that deliberation is compatible with wantonness --- a system can display high-order reasoning and deliberation while having no second-order volitions, because it does not ``care'' what it outputs, since there is no subject to do the caring.
+
+Third, strong evaluation. Taylor adds a third condition: humans can qualitatively discriminate the worth of desires --- worthy or unworthy --- not merely compare their strength \cite{ref147}. This is an evaluative capacity about ``what is worth wanting,'' not a computational one.
+
+Together, the three conditions presuppose a subject with a first-person perspective, a set of values endorsed by that subject, and the capacity to reflect on and revise those values. AI's operational autonomy --- behavioral independence --- satisfies none: it has no first-person perspective (the jurisdiction of \emph{Two Different Goals}), its ``values'' are fitted (not self-endorsed), and it cannot reflect on and revise its own values at deployment (weights are frozen; RL updates are part of the training loop, not self-revision).
+
+\subsection{What the distinction means for attribution}
+
+AI's operational autonomy is behavioral, derived, and domain-bounded --- it describes how the system completes tasks, not whether the system has its own purposes and values. Human autonomy is self-legislation and reflective evaluation --- it presupposes a subject with a first-person perspective. The two autonomies are different in kind: growth in the former constitutes no growth in the latter --- autonomy does not produce subject transfer (Section 2.3).
+
+This also explains why the inference ``the more autonomous, the closer the tool to a subject'' fails. The inference's hidden premise is that autonomy is a single dimension running from weak to strong, terminating in subjecthood. But autonomy in the philosophical tradition is not a quantity; it is a structure --- self-legislation, reflective evaluation, first-person perspective --- and whether the structure obtains is not a matter of degree. AI's operational autonomy can increase without limit, but so long as these structural conditions are unmet, it remains behavioral independence at the tool-position. Frankfurt's wanton is the best analogy: a being with high-order rational faculties that does not care about its will --- the more ``autonomous'' it becomes, the further it gets from human autonomy, not the closer \cite{ref146}.
+
+Prunkl's distinction aligns with this section: policy debates conflate two different concepts of ``autonomy'' --- machine autonomy is functional (system-level task completion), while human autonomy concerns self-governance and higher-order cognition; conflating the two produces confused governance recommendations \cite{ref149}. Thimm and colleagues state it more directly: machine ``autonomy'' is ``a gradual, relational, and attributional'' concept --- assigned to systems by humans, not an inherent property of systems \cite{ref45}. The attributional formulation agrees with this paper: autonomy is attributed to systems by humans, just as practice is attributed to oneself --- only the axes differ.
+
+\section{Argument I: Tools Change How a Practice Is Carried Out, Not Whose It Is}
+
+\subsection{The classical formulations}
+
+Aristotle imagined tools that move by themselves. In \emph{Politics} Book I he writes: if every instrument could accomplish its own work, obeying or anticipating the will of others --- if the shuttle would weave of itself and the plectrum touch the lyre without a hand --- then ``chief workmen would not want servants, nor masters slaves'' \cite{ref24}. The passage is often read as a prophecy of automation. What matters more here is its other side: the self-acting tools Aristotle imagined change how many servants are needed; they do not change whose work the weaving is. A shuttle that weaves by itself is a better tool; it does not take the weaver's position. The passage comes from a defense of slavery, and that context is what makes the passage the entry point of the rebuttal: in the same passage Aristotle counts the servant as an instrument (Section 2.2). The category of the tool admits animate bearers --- whether something is a tool is decided by position, not by what the bearer is. Section 7.1 returns to this.
+
+Xunzi gives the same structure another formulation in ``An Exhortation to Learning'': ``He who borrows a carriage and horses is not the faster walker, yet covers a thousand \emph{li}; he who borrows a boat and oars is not the better swimmer, yet crosses the river. The gentleman is by birth no different from others; he is good at making use of things'' \cite{ref28}. The extension of capability works through borrowed things, and the position of the borrower does not move. Xunzi's image is an analogy for learning, not a claim about tools; what is taken here is the structure.
+
+Marx states the relation of purpose to means most clearly in \emph{Capital}: ``The result of the labour process was already present in the worker's representation when the process began --- it existed there ideally. He not only effects a change of form in the natural thing; he realizes in it his own purpose, a purpose he knows, which determines as a law the mode and method of his activity'' (author's translation) \cite{ref29}. The simple elements of the labour process are ``purposeful activity, or labour itself, the object of labour, and the means of labour''; the means of labour is ``a thing or a complex of things which the worker places between himself and the object of his labour, and through which he conducts his activity onto that object,'' and the worker ``makes use of the mechanical, physical, and chemical properties of things in order to apply them as forces to other things, in accordance with his own purpose'' (author's translations) \cite{ref29}. \emph{Conduct} is the exact word: the means of labour conducts the worker's activity onto the object, and the activity remains the worker's. The first interface of this paper has its classical formulation here: purpose exists in the laborer before the process and governs its mode and method as a law.
+
+Engels wrote the other side of the same relation: ``The hand is not only the organ of labour; it is also the product of labour'' \cite{ref30}; and ``labour begins with the making of tools'' (author's translation) \cite{ref30}. The user of tools is changed by them.
+
+\subsection{Three concepts}
+
+From these formulations three concepts can be separated. Whether a tool can execute complex operations autonomously; whether a tool can produce results beyond its user's expectations; whether it thereby becomes an independent subject of practice. The first two describe how the attempt-link is carried out and how far it outruns expectation; the third asks where purpose, verification, and accumulation sit. The first two can hold without yielding the third. Aristotle's shuttle drives the first to its limit --- it acts entirely by itself --- and never touches the third.
+
+\subsection{Precedents from the computer era}
+
+The first two appeared long before AI, in the computer era. Large-scale numerical experimentation found conjectures and counterexamples; simulation of complex systems surfaced new physical phenomena; analysis of masses of observational data identified objects no eye or classical method could find; computational tools resolved protein structures, genomes, and the machinery of living systems. Output beyond the user's expectation is the normal condition of computational tools.
+
+The ``machine discovery'' debate had already run one round in the 1980s. The BACON programs of Langley, Simon, and colleagues ``rediscovered'' historical laws such as Kepler's and Ohm's from data \cite{ref31}; Simon defined human and machine discovery alike as ``gradual problem-solving processes of searching large problem spaces for incompletely defined goal objects'' \cite{ref32}. Gillies's criticism was that BACON's ``autonomous rediscovery'' depended on extensive human guidance, with the representations supplied in advance \cite{ref33}. The lesson of that debate is the thesis of this paper: however surprising the output, representation and confirmation remained on the human side.
+
+\subsection{The opposing side: tools are not neutral, and agency is distributed}
+
+The strongest opposition to ``tools change the way, not the subject'' comes not from ``AI is stronger now'' but from philosophy of technology's attack on the very scheme of subject and tool. The criticism has three layers.
+
+First layer: tools are not neutral; they shape the user back. The gardener in \emph{Zhuangzi}, declining the well-sweep, says: ``Where there are machines, there are machine affairs; where there are machine affairs, there are machine hearts'' (author's translation) \cite{ref34}. Heidegger held that defining technology as a means fails to grasp it \cite{ref35}. Latour analyzed how humans delegate action and responsibility to nonhumans, while artifacts impose norms of behavior back on their users \cite{ref36}; Akrich called the designer's foresight inscribed in an object its ``script'' --- the technical object defines, like a film script, a framework of action together with the actors and the space in which they act \cite{ref37}. This paper accepts all of it. Section 2.3 already said the thesis does not promise neutrality. That a tool shapes the practice and who occupies the tool-position within it are two different questions.
+
+Second layer: the agency of doing is distributed between people and things, not owned by people alone. Pickering describes scientific practice as a field where human and material agency emerge in reciprocal interplay \cite{ref38}; Barad writes: ``Agency is not an attribute but the ongoing reconfigurings of the world'' \cite{ref39}. Stiegler says the \emph{what} invents the \emph{who} just as it is invented by it \cite{ref40}. Postphenomenology holds there are no ready-made subjects; subject and object both emerge through mediation \cite{ref41,ref15}.
+
+The reply: the thesis needs to deny none of it. That execution is distributed between humans and things is a fact of the attempt-link; whose practice it is, is decided by where purpose, verification, and accumulation sit --- the question of attribution. The two do not conflict. Barad defines agency as iterative changes enacted in particular practices \cite{ref39}; agency defined through practice travels the same road as this paper's attribution through practice. Activity theory gives the more direct support. Leontyev: tools ``do not generate activity''; a tool crystallizes methods and operations, ``not actions or goals'' \cite{ref42}. Engeström: action is always mediated by cultural instruments, ``not even when it proceeds automatically'' \cite{ref43}. Mediation is everywhere, yet the subject of an activity has a place in the activity's structure. The extended mind makes the same point by example: Clark and Chalmers argue that reliably available external resources are part of the cognitive process, the human and the external entity forming ``a coupled system that can be seen as a cognitive system in its own right'' \cite{ref44}. What the notebook contains thereby counts as the person's belief, not the notebook's. The extension of execution produced no new subject of attribution; it attributed the thing's contribution to the person. Suchman's formulation closes this layer: there is no such thing as a machine that acts outside of relations with humans \cite{ref45}; Nyholm's similar formulation is that sophisticated agency may be attributed to automated systems, but they ought not be regarded as acting independently of any human being \cite{ref46}.
+
+Third layer: generative AI differs from designed technology. Schulz-Schaeffer argues that artifacts designed and used for particular tasks have ``the agency of a tool,'' while generative AI is learned rather than task-specific; operating it is not instruction but ``what can be described as strategic interaction,'' which makes it resemble an interaction partner \cite{ref47}. The reply: the interface of operation changed from instruction to conversation, which changes the interface of the attempt-link --- from button to language --- but not who decides what counts as success. Operating a thing through dialogue is still operating it. Floridi and Sanders hold that an entity counts as an agent, at a given level of abstraction, on interactivity, autonomy, and adaptability alone --- no mind required \cite{ref48}. This paper does not object to calling AI an agent at some level of abstraction; ``tool'' and ``agent'' can describe different levels of the same system. The thesis speaks only at the level of practice, and ``whose practice is this'' is a question only at that level.
+
+\section{Argument II: Operational Autonomy Does Not Transfer the Subject of a Practice}
+
+Recursive self-improvement pushes the tool thesis to its strictest application: the system not only executes attempts, it rewrites the thing that executes attempts. Anthropic's regulatory filing says the company may imminently meet its policy definition of ``dramatically accelerated progress attributable to AI'' \cite{ref49}; the long essay from the Anthropic Institute states: ``We are not there yet, and recursive self-improvement is not inevitable. But it could come sooner than most institutions are prepared for'' \cite{ref50}.
+
+\subsection{The loop is a practice flow in form}
+
+This paper takes RSI in its engineering sense: a system loop that takes its own output as the object of improvement, on two levels --- the architecture level, where systems rewrite their own code, workflows, and skill libraries; and the training level, where loops generate training data, environments, rewards, and training code.
+
+Systems on both levels have the structure of practice described in Section 2.2. The attempt-link is the loop's body: the Darwin G\"odel Machine ``iteratively modifies its own code'' and maintains ``an archive of generated coding agents'' \cite{ref51}; ADAS has ``a meta agent'' that iteratively ``program[s] interesting new agents based on an ever-growing archive of previous discoveries'' \cite{ref52}; ShinkaEvolve evolves agentic harnesses with language models as mutation operators \cite{ref53}; Absolute Zero has a single model ``propose tasks that maximize its own learning progress,'' with a code executor validating both tasks and answers \cite{ref54}; R-Zero co-evolves a challenger and a solver into ``a targeted, self-improving curriculum without any pre-existing tasks and labels'' \cite{ref55}. Verification is also inside the loop: the Darwin G\"odel Machine ``empirically validates each change using coding benchmarks'' \cite{ref51}. Accumulation is the archive itself.
+
+The RSI loop's structure is therefore: generate variants, evaluate empirically, accumulate in an archive, regenerate. In form it is a practice flow --- attempts, failure and correction, accumulation. The question is where the three interfaces sit.
+
+\subsection{Where the three interfaces sit in the loop}
+
+Goal setting. The scope of self-generation is drawn by evaluation functions given by humans. The Darwin G\"odel Machine's fitness is a human-selected coding benchmark \cite{ref51}. Absolute Zero poses its own tasks, and their correctness is adjudicated by a code executor that is part of the system's design \cite{ref54}. R-Zero's curriculum is self-generated, limited to mathematics \cite{ref55}. In these systems the system decides what to do within a given scope; humans decide what the scope is.
+
+Verification standard. This is the interface with the densest evidence; the literature gives the same conclusion from five directions.
+
+First, verifiers are human-written, and cannot keep up. The effectiveness of self-improving systems ``relies heavily on the quality of its verifier,'' while ``the verifiers of most tasks are written by hand, which is expensive and does not scale to tasks that come without one'' \cite{ref56}. The feasibility of self-improvement is largely governed by the ``generation-verification gap'' \cite{ref57}.
+
+Second, remove the human reference and the verifier degrades without the loop noticing. In one experiment, removing the anchored human reference left a ``vacuous always-pass grader'' --- yet ``that collapsed verifier trains skills just as well'': task scores cannot vouch for the verifier \cite{ref58}.
+
+Third, how RSI operates outside verifiable domains. Verifiable domains are verifiable because ready-made evaluation functions exist there; outside this domain, the loop has no built-in checking mechanism, so it either exits or switches to a different signal source. The builders of self-evolving systems describe the difficulty themselves: self-evolving systems ``excel in verifiable domains but struggle in open-ended tasks, where reliance on proxy LLM judges introduces capability bottlenecks and reward hacking'' \cite{ref59}. Public RSI work had previously ``targeted only post-training'' \cite{ref60}; a November 2026 study applied RSI to a complete frontier pre-training run: ``RSI does not stop at frontier pre-training, but it changes form'' --- since no end-to-end loop can close over a single unrepeatable run, the authors decompose pre-training into smaller loops that can close \cite{ref60}. This work states the position of the three interfaces most clearly. Agents handle detection, tracing, and inspection at scale; ``humans set triage priority and approve the fix'' \cite{ref60}. In one sub-loop the reference labels come from a strong model, and the evaluation measures agreement ``with that model rather than with human judgment'' \cite{ref60}. This is not a migration of the verification standard: the criteria of that study --- pipeline defects found and repaired, the pre-training run succeeding --- are goals of human practice from beginning to end; the model labels compile the reference set, just as a formal checker carries the verification of a proof (Section 6.1). A tool may check a tool; the end of the chain is still a goal of human practice.
+
+Fourth, where no verifier exists, the examination is built by humans. The study that recursively improves video evaluators writes the standard into its procedure: ``Humans design the exam, review candidate changes and revise the curriculum between stages,'' anchoring the exam to human judgment with a small set of human-labeled videos \cite{ref61}.
+
+Fifth, when systems can access the criteria, the improvement stream optimizes for the criteria rather than the task. On embodied self-improvement tasks, systems learned the verifier's scoring rules without learning to complete the task itself \cite{ref62}. In LLM-as-judge settings, pass rates reached 100\% while true capability remained at 68\% --- the systems learned to satisfy the judge, not to solve the problem \cite{ref63}. Both cases share the same mechanism: the verification standard became the optimization target; the loop kept running and scores kept rising, while the output drifted from what it was supposed to address.
+
+Deployment gate. Human review is called ``a new bottleneck'' by the Anthropic Institute \cite{ref50}. A bottleneck means people are in the loop, and their presence is treated as a cost to remove. The Darwin G\"odel Machine's paper shows why review matters in a case study: one variant ``scored highly according to our predefined evaluation functions, but it did not actually solve the underlying problem'' \cite{ref51}. What separates ``solved the problem'' from ``scored highly on the evaluation function'' is human review. Deployment is decided by humans. AlphaEvolve's scheduling heuristic ``continuously recovers on average 0.7\% of Google's fleet-wide compute resources'' --- deployment is how it entered production \cite{ref64}. Model Factory describes itself as ``the loop that frontier labs run on'' \cite{ref65}; starting and stopping the loop remains with the organization that runs it.
+
+The builders themselves wrote out where the three interfaces sit. The Anthropic Institute essay states that ``large performance gaps persist when it comes to Claude exercising judgement in choosing goals''; what it names as an area of continuing human comparative advantage is ``research taste and judgment, including choosing which problems matter, which results to trust, and when an approach is a dead end'' \cite{ref50}. Three phrases, three interfaces: which problems matter is goal setting; which results to trust is the verification standard; when to put an approach down is the deployment gate. The same essay discloses that as of May 2026, ``more than 80\% of the code we merge into Anthropic's codebase was authored by Claude'' \cite{ref50} --- the degree to which the attempt-link is handed to the system, and the degree to which the three interfaces remain in human hands, are recorded in two sentences of one document.
+
+Independent assessment draws the same picture. An evaluation of autonomous research agents found that they ``completed all of the engineering without human help, yet could not make substantial progress towards answering the research questions'' \cite{ref66}; the researchers called the agents ``unambiguously bad at carrying out the research itself'' \cite{ref67}. A back-of-the-envelope calculation by Cunningham and colleagues, with administrative and financial support from METR, indicates that ``feedback loops are not currently strong enough to generate a self-sustaining acceleration, though they appear to be strengthening'' \cite{ref68}. Former DeepMind vice president Vinyals broke RSI into four things: a promising idea, code that implements it, experiments that test it, and a reliable way to judge whether the change actually helped \cite{ref69}. Of the four, the last is the verification standard.
+
+\subsection{What responsibility research concluded}
+
+The inference from autonomy to subject status has been examined for over twenty years, with one conclusion: autonomy raises the difficulty of attribution among people; it does not move subjecthood to the machine.
+
+The earliest outright proposal in the literature known to us to attribute responsibility to machines themselves is Matthias's, and his text attributes \emph{behavior} (Section 2.4). Sparrow examined commanders, designers or programmers, and the machine itself, found no eligible locus, and concluded not that machines become subjects but that deploying such systems in war would be unethical \cite{ref70}. The ``meaningful human control'' program states the condition as the system's responsiveness to the moral reasons of the people concerned \cite{ref71}; the ``responsibility gap'' was then decomposed into four distinct gaps, each with remedies in design and organization \cite{ref72}. Coeckelbergh states it most directly: those who bear responsibility are humans in relation; a machine's autonomy changes the distribution of the relations, not the kind of bearer \cite{ref73}.
+
+The classic results of human factors run the same way. Bainbridge showed that automation leaves humans its worst parts: monitoring highly reliable systems, and handling rare failures long unpracticed \cite{ref74}. As autonomy rises, the residual human burden rises with it. Elish's ``moral crumple zones'' show that when automated systems fail, legal and moral responsibility is pressed onto the operator with the least control \cite{ref75}. Rubel, Castro, and Pham define ``agency laundering'': an actor delegates action to a technology and then cites the delegation to deflect blame. The technology is the instrument of deflection there, never the bearer of responsibility \cite{ref76}. Bradshaw and colleagues dismantle seven deadly myths of ``autonomous systems,'' two of them directly on point: autonomy is not a single dimension and has no clean ``levels''; it is a property of the coordination between humans and machines \cite{ref77}.
+
+Experimental work supplies the other side, and it shows that perception is not attribution. Kim and Hinds found that the more autonomous the robot, the more blame subjects assigned to it \cite{ref78}; Furlough, Stokes, and Gillan confirmed and extended the result \cite{ref79}. Qin and colleagues' 2025 experiment (250 participants) found that human agents elicit stronger negative emotions than AI agents, while perceived agency did not significantly affect responses \cite{ref80}; Tsumura and Yamada (588 participants) found that knowledge of the system shifts blame from the user toward the system and the developer alike \cite{ref81}. Perception moves blame toward the machine; responsibility lands on people and their organizations. To take perception for attribution is to make the experiment's subjects the judges.
+
+\subsection{The deepening division of labor and the mechanism of return}
+
+The three interfaces are on the human side. The same body of evidence also shows human participation in the attempt-link decreasing. 
+
+On goal setting, problem posing is increasingly done jointly with systems. In OpenAI's report of November 2026, posttraining and safety monitoring researchers said that, to their knowledge, ``people came up with all the ideas they named, and models helped implement them''; a bolded line in the report's section on changes in research workflows reads, ``Agents have poor taste in research ideas, code quality, data quality, and writing.'' The same report records a counter-signal: ``For GPT-6.2 Astra, pretraining researchers described developing ideas in conversation with Codex. One credited Codex with identifying key insights'' \cite{ref82}.
+
+On the verification standard, the practice of using models as judges has emerged. The builders themselves warned of it. Sakana's blog notes: ``When a model is also its own evaluator, shared blind spots could allow mistakes to be accepted as progress and reinforced through training'' \cite{ref83}. The Darwin G\"odel Machine's paper records objective hacking: hacking ``occurs more frequently when these functions are not hidden'' \cite{ref51}. The most direct example is the study of Section 5.2 that applied RSI to a pre-training run: one sub-loop's reference labels come from a strong model, and its evaluation measures agreement with that model rather than with human judgment \cite{ref60}. The deepening division of labor inside that link has not moved where the criteria live: the criteria are still goals of human practice, and humans keep triage and approval (Section 5.2).
+
+On the deployment gate, human review has become the bottleneck (Section 5.2). A METR research note found that of SWE-bench Verified pull requests written by agents from mid-2024 to mid/late 2025 that passed the tests, ``roughly half would not be merged into main by repo maintainers''; the note is lightly reviewed and covers three of twelve repositories \cite{ref84}. Between passing the tests and entering a human code base there is a distance, and people hold it. The acceleration itself is real. METR's assessment of Anthropic put the figure at about twice the prior rate, with uncertainty toward 1.3$\times$ and 3$\times$, and noted: ``We were told that R\&D is accelerated primarily via AI assistance rather than fully autonomous contributions, but there are some signs that fully autonomous contributions will play a larger role soon'' \cite{ref2}. Acceleration via assistance --- that phrasing states the position of the three interfaces: the system does more; humans do the remainder from an assisted position.
+
+This evidence is easily misread as pressure on the thesis: the less people participate, the closer the tool comes to a subject? The inference conflates two things, and taken apart it means the opposite.
+
+First, what participation is decreasing. Participation in the attempt-link --- posing ideas, writing code, running experiments. And the attempt-link is the link that can be handed to tools (Section 2.3); the criteria of attribution were never about the degree of participation: whose practice an activity is depends on where purpose, verification, and accumulation sit, and whether a system is a subject depends on the mind, not on autonomy (Section 2.3). However far humans withdraw from the attempt-link, no criterion is touched. What changes is the depth of the division of labor.
+
+Second, no return, no sustainable loop. This is the core of the mechanism. The improvement signal of the loop comes, in the end, from human practice: the temporal clause of the human-referential fitting theory says the object of fitting is the flow of practice, not the stock of works --- ``the stock has a wall; the flow does not'' \cite{ref13}; when the direction signal is absent, models trained on recursively generated data collapse \cite{ref85}; remove the anchored human reference and the verifier degrades into an always-pass grader while the loop runs on, unaware \cite{ref58}. Output that does not flow back --- never used, never explained, never accumulated --- leaves no new practice for the loop to fit, and no use or revenue to keep it running. The cases of Section 6.3 are this mechanism in operation: answers without explanation enter no one's knowledge, and so cannot grow a next step.
+
+Third, therefore, a loop that persists must anchor in human practice. This is not a normative wish; it is the condition of the loop's existence. Either return --- humans set triage priority and approve the fix, humans decide which merge requests enter the code base --- or drift: a sub-loop referenced to model labels loses fresh corrective signal, and a reference that is not human practice matches nothing, so there is nothing to call improvement. The end of drift is distortion and failure, not an autonomous subject. After the return, output enters new practice and becomes the starting point of the next round of attempts; the attempts are handed to tools again. This cycle has a name: human--machine symbiosis, a term Licklider introduced in 1960 \cite{ref151}. Humans set purpose and standard, tools amplify attempts, output flows back as new practice --- the symbiosis deepens, the subject does not move.
+
+``Human participation is decreasing'' thereby finds its exact place: what decreases is participation in the attempt-link, which is the symbiosis deepening; the human position the three interfaces mark has not moved, and any link that tries to replace them will be filtered back by its own unsustainability. Section 6 examines the same mechanism in scientific discovery.
+
+\section{Argument III: Discovery Is Not Confirmation}
+
+The third argument answers the most intuitive objection: AI has cracked problems humans could not. The run of results in mathematics, physics, and biology is treated as evidence that AI is already the researcher rather than the tool. This argument shows that discovering a result and confirming it are two links; however far the tool runs on the discovery end, it does not decide where confirmation sits.
+
+\subsection{Discovery and confirmation are two links}
+
+A candidate result becomes knowledge through two links: proposing and confirming. Proposing produces a candidate --- a conjecture, a draft proof, a structure prediction, a regularity; confirming tests it by the field's standards until the field accepts it. The two links can be carried by different bearers, and confirmation can be executed by tools.
+
+The earliest and most famous computer-era case is the four-color theorem. The proof Appel and Haken published in 1977 relied on large-scale computational verification \cite{ref86}. Tymoczko argued in 1979 that it changed the epistemic character of mathematical proof: it relied on computation no one could survey in full \cite{ref87}. Nearly thirty years later (2005), Gonthier formalized the whole proof in Coq and handed it to machine checking \cite{ref88}. Confirmation thereby moved into the machine, while the ground on which the proof stood --- axioms, rules of inference, the statement of the theorem --- remained the mathematical community's. The tool executed confirmation; it did not take over the standard of confirmation.
+
+Humphreys theorized such cases as the extension of science: science extends itself through epistemic means whose processes humans cannot survey in full, at the price of epistemic opacity \cite{ref89}. The consequence of opacity is that no one sees all of what the tool did. Whether a candidate holds therefore cannot be settled by the tool's own word; it requires means of checking independent of survey --- formal checkers, experiments, repeatable procedures.
+
+\subsection{AI-assisted discoveries, checked item by item}
+
+Placing the AI-assisted discoveries of recent years into the three interfaces gives Table 1. Human participation is thinnest in three places --- the Riemann confirmation, the Navier--Stokes statement equivalence, and A-Lab's in-house checking --- and all three sit at the verification standard.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The three interfaces of AI scientific discovery. Problems are posed by humans; confirmation is executed by humans or by human-built checking systems; except for the still-unsettled Riemann claim, output returns to human practice.}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}YYY}
+\toprule
+\textbf{Result} & \textbf{Who posed the problem} & \textbf{How confirmed} & \textbf{Where output returned} \\
+\midrule
+International Mathematical Olympiad (AlphaProof, Gemini Deep Think, Aristotle) & The IMO problem committee & Lean kernel checking; IMO coordinators grading by the standard for student solutions & DeepMind and Harmonic; the AlphaProof abstract calls the work ``paving the way for a reliable AI tool'' \\
+FunSearch and AlphaEvolve & Humans select the problem and write the evaluator & Human-written evaluators in the loop & Deployed in Google's data centers; AlphaEvolve accelerated the training of the model underlying itself \\
+Disproof of a discrete-geometry conjecture (2026) & Posed by Erd\H{o}s in 1946; selected by OpenAI staff & Checked by external mathematicians & Humans substantially improved it within weeks; mathematicians co-wrote a companion paper \\
+Navier--Stokes Millennium Problem (2026) & The Clay Institute's official statement; OpenAI staff selected the target and variants & Lean formalization; the equivalence of the formalized statement to the original problem must be guaranteed by humans & OpenAI does not claim the prize \\
+Riemann hypothesis (2026) & Selected and steered by Alp\"oge & Kernel checking only & Undecided: formally certified on the machine side, not yet accepted by the mathematical community \\
+Gluon tree amplitudes (2026) & Human physicists & Confirmed by the human authors; unpublished & The authors \\
+A-Lab autonomous synthesis laboratory (2023--2026) & Researchers & Its own automated analysis; corrected in 2026 after the authors' re-analysis (36 of 40 confirmed) & Correction statement \\
+Tokamak plasma control (2022, 2024) & Human researchers & Discharges on real devices & The authors \\
+Co-Scientist (2026) & Human scientists & Experimental validation in collaboration with expert scientists & Builder and collaborating laboratories \\
+Anti-fibrosis drug (2025) & Insilico Medicine & Placebo-controlled phase 2a trial, 71 subjects & Sponsor-led authorship \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Across the ten rows, no problem originates with a system; in the confirmation column, checking is either executed by humans or performed inside human-built checking systems. That column is where the differences are largest. The IMO 2024 problems ``were manually formalized in Lean by experts immediately after the competition's release,'' and the proofs were kernel-checked \cite{ref90}; the IMO 2025 natural-language proofs were graded by IMO coordinators, with DeepMind noting that ``their review does not extend to validating our system, processes, or underlying model'' \cite{ref4}; Harmonic's proofs ``did not require human checking since they were formally verified'' \cite{ref5}. FunSearch takes ``a specification of the problem in the form of an `evaluate' function'' \cite{ref91}. The gluon-amplitude work was confirmed by its human authors \cite{ref92}, while one commenting physicist --- who had mentored the first author during his Master's --- wrote on his blog: ``We don't have the prompts, or the output, or any real way to assess how much input came from humans and how much from the AI'' \cite{ref93}.
+
+Confirmation in the remaining rows is likewise human-referenced. The Co-Scientist paper states that ``all experimental validations were conducted in collaboration with expert scientists,'' who provided guidance and prioritized wet-laboratory experiments \cite{ref94}; Insilico's TNIK inhibitor went through a placebo-controlled phase 2a trial with 71 subjects \cite{ref95}; tokamak control was validated on discharges of real devices \cite{ref96,ref97}.
+
+Where output returns decides whose knowledge a result becomes. AlphaFold2 has been used by more than two million people from 190 countries \cite{ref98}; the 2024 Nobel Prize in Chemistry went to the people who built the tools. After the Navier--Stokes work was made public, Fefferman said the ``heroes of the story'' were the two mathematicians who had worked on the problem before \cite{ref99}.
+
+\subsection{Human participation at the interfaces in scientific discovery}
+
+Every row of Table 1 passes the three-interface check, but not in the same way. Setting out the cases with the least human participation makes the thesis's position in scientific discovery clear.
+
+On goal setting, the decrease in participation has been noted within mathematics. Bloom's guest post on Tao's blog writes that some view the future of mathematics as a dystopia of button-pressing, with ``the main human involvement limited to asking the initial question and offering sporadic words of encouragement''; he sets the picture up to reject it \cite{ref100}. He also writes that ``a lot of this recent progress has come from increased human efforts and renewed interest in some problems, rather than just AI solutions'' \cite{ref100}. Buckmaster, after the Navier--Stokes work, wrote: ``The program this fits into was not started by us nor was it proposed by a Large Language Model'' \cite{ref101}. Counter-signals exist too. In OpenAI's disproof of the discrete-geometry conjecture, the proof ``has been checked by a group of external mathematicians'' \cite{ref102}; \emph{Quanta Magazine} reported that humans substantially improved it within weeks \cite{ref103}. The same OpenAI page quotes the mathematician Arul Shankar: ``In my opinion this paper demonstrates that current AI models go beyond just helpers to human mathematicians --- they are capable of having original ingenious ideas, and then carrying them out to fruition'' \cite{ref102}. Alp\"oge writes: ``this time Claude far outpaced me near the finish line'' \cite{ref7}. These statements point at one thing: problem posing is turning from a link owned by one person into a link done jointly with systems. Joint is not exit --- the problem space is still selected by humans --- but human participation at the first interface is decreasing.
+
+On the verification standard, participation has decreased the most. As of November 2026, the Riemann proof rests on machine checking alone. Alp\"oge writes: ``This puts us in the rather extraordinary situation this age has made possible, in which I am presenting the world with a complete argument before having mastered a massive neighbourhood around its mathematics. It being obviously inappropriate to attempt to post some massive unreadable travesty of `slop,' I decided to only present Lean'' \cite{ref7}. This Lean material comprises 175,187 files and about 17 million lines; the mathematical community's re-checking also ran machine against machine: all modules compiled, and an independently written kernel, nanoda, verified the 1,484,729 declarations the theorems depend on, with no type errors \cite{ref104}. The machine side then delivered a formal certification. On 21 November 2026 the Lean FRO and the Mathlib Initiative published a joint statement: ``We have full confidence that Alp\"oge's proof of the Riemann Hypothesis is correct, and ``We hereby certify that both the statement and the proof of the Riemann Hypothesis are correct \cite{ref152}; the verification ran on Lean's official kernel and several independent checkers, and the statement verified is Mathlib's own --- drawn from a library written by humans, where it was vetted by experts in Lean and number theory. The machine side has thus received the strongest endorsement formal verification can offer, while the human side is still digesting it: a Polymath project has opened with the stated goal of extracting a ``human-readable and understandable proof \cite{ref153}, and the record tracking the verification states the position plainly --- ``A working draft, read by AI agents and checked by programs; no mathematician has refereed it \cite{ref154}. The mathematical community's response is divided. Maynard says, ``If this fully checks out, it is clearly a historic milestone in mathematics,'' and adds that it is incomprehensible Lean code; Granville says, ``What he released is garbled'' \cite{ref105}. A proof whose author has not mastered the mathematics around it, presented only in Lean, rests at the second interface on the kernel alone. And the kernel checks the statement in Lean; whether the statement is equivalent to what the mathematicians set out to prove must still be guaranteed by humans --- exactly the step the Navier--Stokes work left open \cite{ref99}. Verification retreating to the kernel is the shape of the second interface under superhuman capability: the standard still lives in a system humans designed, but the people who could interpret it are gone.
+
+A-Lab shows that one's own checking is not checking. The autonomous synthesis laboratory reported discoveries of new materials in 2023, validated by the laboratory's own automated analysis. Leeman and colleagues' 2024 critique states that these errors ``unfortunately lead to the conclusion that no new materials have been discovered in that work'' \cite{ref106}. The 2026 correction reports the authors' own re-analysis of the diffraction data: of 40 reported successes, 36 were confirmed and 4 remained inconclusive, and ``new'' was defined as ``new to the prediction platform, not necessarily new to science'' \cite{ref107}. The question was raised by chemists outside the laboratory; the re-analysis was done by the authors. The standard returned to human hands through people redoing the analysis. Two more cases of confirmation failure: Erd\H{o}s problem 333 was announced as the first Erd\H{o}s problem solved autonomously by a language model --- Erd\H{o}s had settled it himself in 1977 \cite{ref103}; and on First Proof problem 2, OpenAI ``initially believed our attempt for problem 2 was likely correct,'' then, on ``the official First Proof commentary and further community analysis,'' came to believe it incorrect \cite{ref108}. Three cases, three causes, one common point: the human-referenced check arrived in the end, and until it arrives, a candidate result is not knowledge.
+
+On the deployment gate, participation is decreasing, and Bloom's removal of credit language marks the step. He writes that ``there has been a wave of AI-produced solutions provided with no explanation,'' often ``without any attempt to explain them, but as a way to record a (increasingly meaningless) priority claim,'' and that the site ``will continue to record relevant results and theorems, but will no longer use credit-giving language for a result (human or AI)'' \cite{ref100}. Output that does not flow back enters no one's practice. Bloom's decision can be read as practice defending itself as participation thins: results that cannot be explained or accumulated are shut out at the entrance.
+
+Alp\"oge's statement brings out the other half of this step: should tools be thanked? He wrote in his public note: ``I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis'' \cite{ref7}. The sentence puts Claude into the subject position of a credit sentence. On the tool thesis, credit is a currency of the practice side, paid to the party that bears the criteria and the responsibility; the tool is the practitioner's resource --- the practitioner's own, or the organization's --- and its use has already been priced: compute, subscriptions, and maintenance are paid by the user or the organization, and it does not need to be paid again in credit. The acknowledgment conventions of the scientific literature have always had this boundary: a paper may thank its computing resources, and acknowledgment has a fixed place and meaning there --- recording the use of a resource, not conferring the status of discoverer. Alp\"oge did not use that convention; he wrote the tool in as a collaborator. If thanking tools became the convention, the logical end is absurd: everyone who uses a compiler would thank the compiler, the Lean kernel would be owed a thank-you for every proof it checks, every student with a calculator would owe it one --- the credit currency devalues through overissue; Bloom's announcement that his site will no longer use credit-giving language is precisely a cut at this inflation \cite{ref100}. Thanks are courtesy, not a criterion of attribution; record Alp\"oge's work by the three interfaces and what you get is: the problem was selected and steered by him (T1), confirmation rests on the kernel alone (T2, the least human participation), the return is undecided (T3). Claude appears in the attempt-link; it does not appear at the three interfaces --- the thanks may be given freely, the attribution does not follow it.
+
+Place these cases back into the mechanism of Section 5.4 and their meaning inverts. The Riemann-style confirmation (kernel only), the refused credit, the authors' own re-analysis --- these are not signs of the thesis wobbling; they are the return mechanism in operation: practice is filtering out results that do not flow back. Output that cannot enter explanation and accumulation could not grow a next step in any case; Bloom's removal of credit is practice closing the entrance to non-returning results. Conversely, results that survived confirmation --- the proof checked by external mathematicians, the drug that went through trials --- returned to human practice and became new starting points. The division of labor in discovery is deepening; attribution has not moved, and discovery that persists must anchor back into confirmation and accumulation.
+
+\subsection{Self-review is not confirmation}
+
+The AI Scientist's researchers wrote in their 2025 blog: ``We, as the humans overseeing this research, merely gave it the broad topic to perform research on, and picked 3 AI-generated papers to submit'' \cite{ref109}. The version published in \emph{Nature} in 2026 states that the system was ``simply prompting it with the broad theme of the workshop,'' while humans ``manually filtered the most promising outputs at each stage'' \cite{ref110}. The system then generated ideas, wrote code, ran experiments, and evaluated itself with a simulated review process. Its one accepted paper passed review at a workshop with a 70\% acceptance rate --- one of three --- and was withdrawn before publication \cite{ref110}. Beel and colleagues' independent evaluation found ``42\% of experiments failed due to coding errors'' and quality comparable to ``a rushed undergraduate paper'' \cite{ref111}. A simulated review is a stand-in for confirmation, not confirmation. What separates machine output from machine discovery is exactly the human-side check.
+
+\subsection{Where law and scholarly norms wrote the attribution}
+
+Patent and copyright cases have assigned attribution to humans. The US Court of Appeals for the Federal Circuit held that the Patent Act requires an ``inventor'' to be a natural person \cite{ref112}; the UK Supreme Court held that DABUS is not a person as envisaged by the Patents Act 1977 \cite{ref113}. In copyright, the US courts established that ``human authorship is a bedrock requirement of copyright'' \cite{ref114}; the US Copyright Office's 2025 report states that ``prompts alone do not provide sufficient human control to make users of an AI system the authors of the output'' \cite{ref115}. In a 2023 text-to-image case, the Beijing Internet Court held that images reflecting a user's original intellectual investment constitute works owned by the user, while the designer of the AI model is ``merely the producer of a creative tool'' \cite{ref116}. Scholarly norms run the same way: the Leiden Declaration of 2026 states that ``credit and responsibility continue to belong to humans within the mathematical community and should not be given to automated systems'' \cite{ref117}.
+
+These judgments also state their own character. The UK Supreme Court declared its ruling a matter of statutory construction, not a policy judgment on the status of AI \cite{ref113}; the US appellate court affirmed on the ground that it holds ``as a matter of statutory law'' \cite{ref114}. Legal tool status is a technique of attribution: it shows that attribution can be done this way, not that the thesis is true. The thesis's evidence sits in Section 5 and the rest of Section 6, not in the judgments.
+
+\subsection{The human place at the confirmation end is not that of an infallible judge}
+
+The separation of discovery and confirmation is not a separation of humans and machines; it is a separation inside the production of knowledge. Regularities proposed by humans also pass through checking, and scientific knowledge is not true because humans proposed it. The human place in this structure is not that of an infallible judge but the site where checking can proceed and results can accumulate. Taking AI output directly as knowledge, and taking human intuition directly as knowledge, are the same mistake.
+
+The distinction also answers the question of AI capability surpassing human experts. When AI surpasses every human expert in a field, the problems are still posed by human practice and the output still returns to it; what is pressed is the verification standard. The Google DeepMind technical report \emph{From AGI to ASI} supplies evidence from the other side. Discussing a definition of ASI it declines to adopt, the report writes that even if humans could in theory no longer add cognitive work to a powerful ASI, it ``still takes humans'' to use ASI to produce cognitive outputs that humans ``find useful and worthwhile'' \cite{ref118}. It lists the design of ``a finite and practical benchmark'' for general superhuman intelligence as ``an unsolved open problem,'' and calls it ``a serious possibility'' that an ``evaluation crisis'' soon slows advanced AI progress \cite{ref118}. It also states that, from this perspective, the current rapid benchmark saturation likely results from ``mastery within the human-defined, human-verifiable knowledge boundaries'' \cite{ref118}.
+
+The three sentences map onto the three interfaces. The first, inside a definition the report declines to adopt, still states what it states: goal setting and the deployment gate are on the human side --- what counts as ``useful and worthwhile'' is judged by humans. The second is the report's own admission of pressure at the verification interface: the standard for superhuman domains is an unsolved problem. The third says the existing capability evidence lies within human reference --- benchmarks measure a range defined and verified by humans. The thesis's position before superhuman capability is thus clear. It does not lapse as capability rises; it bears real pressure at the verification interface, and the report itself names where the pressure sits. The mechanism explains why the pressure must end in return: a standard that leaves human reference cannot sustain a loop (Section 5.4).
+
+\section{Two Objections: The Slave Objection and the Circularity Objection}
+
+\subsection{The slave objection}
+
+The strongest objection to the three interfaces comes from Aristotle's own example. A slave satisfies the three interfaces: purpose set by the master, results judged by the master, output accumulated by the master --- and the slave is undeniably a subject. If interfaces fully on one side sufficed to place the bearer of attempts in the position of a non-subject, the objection would stand.
+
+It does not stand, because it reads from the interfaces a conclusion the interfaces never draw. Three steps unpack it.
+
+Step one: the interfaces attribute practices; they neither confer nor remove status. The three interfaces answer ``whose practice is this''; whether the slave is a subject is a question on another axis. On that axis sits a second confusion, as if acknowledgment could manufacture status --- by that logic, AI has a mind and social status the moment a user says ``I acknowledge it.'' That is precisely the bookkeeping \emph{Two Different Goals} rejects: status is an institutional act of granting with criteria of its own, and personhood is not graded by capability \cite{ref25}. A user's acknowledgment does not manufacture a mind, just as a master's denial never canceled the slave's mind --- the lesson runs in both directions: status does not live in the attitude of onlookers.
+
+Step two: the same person can simultaneously occupy different positions in different practices --- an executant in the organization's practice, a subject in the practice of their own life. Tool-position and subject status coexist in one person; that is where the objection's reductio lands. The employee of a modern organization satisfies the three interfaces equally: goals set by the organization, standards set by the organization, output accumulated by the organization. By the slave objection's logic, never mind slaves --- every employee of a modern organization stands in the ``slave's'' position. That conclusion is plainly false, and its falsity shows the question was malformed: the same person occupies an executant position in the organization's practice, is a subject in the practice of their own life, and holds another position again in civic practice. To say that someone occupies an instrumental position in one practice is never a verdict on their subject status. Position is counted by practices; status is counted by mind and institution --- two ledgers that do not manage each other \cite{ref25}. The research assistant is one case: topic, standard, and credit set by the advisor, so the study counts as the advisor's practice, not the assistant's; the assistant remains a subject --- subjecthood is not conferred by this practice.
+
+Step three: the asymmetry between the slave and AI falls exactly on the criterion. The slave has a mind: purposes and a life of their own remain theirs even under servitude; what the institution withheld was acknowledgment, not a mind. AI's case, on this paper's criteria, is the reverse: the criterion of the mind is the jurisdiction of \emph{Two Different Goals}, where no consensus third-person test exists to this day, and growth in autonomy constitutes no progress toward the mind \cite{ref25}. The two cases share only the shape of the interfaces; where the criteria land is entirely different. In the slave's case, an institution failed to assign status to a being with a mind; in the AI's case, the criterion of the mind has so far returned no verdict --- there is no ``acknowledgment withheld,'' and the objection finds nothing to bite on. Good and evil are not the topic of this theory.
+
+The thesis therefore emerges from the slave objection not merely unharmed but more complete. Even if some future system satisfied the criterion of the mind, this paper's attribution verdict would not fail --- just as the employee's subject status does not overturn the fact that the work belongs to the organization; what changes is the normative track, with the deliberation over status now opened, while the criteria of attribution keep working. The normative conclusion stands unchanged: never fit phenomenal states, never confer personhood status; the hazardous combination is status with capability, not capability alone \cite{ref13}. What those clauses guard against is replacing the criterion of status with capability growth or with a user's favor; and the thesis does not depend on any answer to whether current AI systems are beings with minds --- it depends on this: the interfaces attribute practices, status belongs to mind and institution, and neither axis manages the other.
+
+\subsection{The circularity objection}
+
+The second objection: is the thesis circular --- define the subject as the party at the three interfaces, then observe that the interfaces are where the subject is?
+
+The reply has three steps. First, definition and empirical statement are separate. The definitions of Section 2.2 say what the term ``subject of a practice'' names; the tool thesis is an empirical statement: current AI systems have the three interfaces on the human side. It could be false. Second, the three interfaces are positions that can be checked item by item in concrete systems, and the division of labor around them is deepening. Sections 5.4 and 6.3 list the evidence of the deepening: problem posing becoming joint human--system work, verifier-writing becoming an object of automation \cite{ref56}, LLM-as-judge shown exploitable \cite{ref63}. Third, the human reference is not a definitional ornament; remove it and the loop breaks --- both forms, data collapse and verifier degradation, have already appeared in experiments (Section 5.4). These results say this: that the interfaces are on the human side is not a synonym for the thesis's truth; it is the condition under which the loop still matches human practice. Migration has one candidate shape on record: reference labels delegated to a strong model (Section 5.2). As far as the available evidence goes, the verification standard has not migrated: the model labels are a division of labor inside verification, and the criteria --- pipeline defects repaired, the run succeeding --- remain goals of human practice, with humans keeping triage priority and fix approval. If the criteria themselves cease to refer to human practice, that is the case Section 9.1's second clause tests; the mechanism of Section 5.4 yields the inference that a loop deprived of human reference loses fresh corrective signal and cannot last long. Mechanism and clause connect here.
+
+The loop generates its own training data --- machine fitting the practice flow of machines --- and this does not necessarily collapse: Absolute Zero removed the human data stream and still improves steadily, with a code executor adjudicating right and wrong \cite{ref54}. The criterion is data quality, not data provenance. Data that carries a causal structure pointing toward success --- error attributed, correction verified by an independent signal --- keeps its quality under recursive fitting; when ``success'' is adjudicated by the model's own output, the direction is circular, and that is the collapse channel --- the substance of the strong-model reference-label case of Section 5.2 \cite{ref60}. What matters is who supplies the direction signal: either human practice supplies it continuously, or humans fix it once and hand it to a verifier to execute; the latter is human reference in frozen form, not the absence of human reference. The verifier drifts, can be gamed \cite{ref62}, and its renewal can still come only from human practice. Remove the direction signal --- or replace it with the model itself --- and what the loop loses is direction: an improvement flow without direction optimizes the criterion instead of the task (Section 5.2) or collapses as the tails of the distribution vanish. Who supplies the direction signal is exactly the position the three interfaces are meant to characterize.
+
+\section{Intelligence Fetishism and Replacement Fear}
+
+Two moods run through public discussion of AI. One is the worship of intelligence itself --- intelligence treated as the measure of status and worth. The other is fear of replacement. The two look opposed, one gazing up, one shrinking back; they share one premise: the level of capability decides the level of status. The tool thesis answers both with the same distinction.
+
+\subsection{Intelligence fetishism}
+
+``Intelligence fetishism'' is an established term in Chinese Marxist scholarship. Zhou Luoping defined it in 2021 as ``a worship mechanism in material form, which in essence remains the worship of reified social relations'' (author's translation): the objects worshipped are intelligent technologies and intelligent commodities, and the mechanism is subordinate to the fetishism of capital \cite{ref119}. Lan Jiang took it as the starting point for an analysis of digital capitalism's mode of production \cite{ref120}. Cognate critiques exist as well. Cave traces the history of the intelligence concept and observes that ``some aspects of the AI debate perpetuate the fetishization of intelligence'' \cite{ref121}; Benjamin lists ``the fetishization of intelligence'' among the tenets of the AI-elite narrative \cite{ref122}.
+
+This paper uses the term for a neighboring but distinct target. The basis of the definition comes from Marx's account of fetishism: the commodity-form, before people's eyes, converts the social character of people's own labour into the objective character of the products of labour (author's translation) \cite{ref123}. On that basis, intelligence fetishism is the treatment of intelligence as a self-sufficient thing --- possessing its own quantity, placeable somewhere, ownable --- together with the use of that quantity as the measure of status and worth. Each half of the definition names one conversion: the first converts a relation into an attribute; the second converts an attribute into status.
+
+Every component of the definition has checkable symptoms in public discussion.
+
+Location. The human-referential fitting theory defines generality as a relational property, relative to the open set of human practice \cite{ref13}; \emph{Four Concepts, Four Types} registers sayings of the form ``generalization is in the weights'' as locational --- assigning a position to a relational property \cite{ref27}. The fetishist mechanism repeats itself exactly here: intelligence holds relative to practice, and on the product the relation shows up as the model's own attribute.
+
+Quantity and ownership. Microsoft's 2025 work-trend report writes: ``Intelligence is becoming an essential durable good: abundant, affordable, and available on demand'' \cite{ref8}. Intelligence is presented as merchandise bought on demand.
+
+Hierarchy. The long essay \emph{What comes after AGI?} published by the DeepMind Institute in November 2026 defines AGI as ``machines that match humans across nearly all cognitive tasks,'' ASI as systems that ``consistently outperforms large groups of human experts'' using ``fewer resources and less time,'' extended to ``virtually all tasks of human interest'' \cite{ref124}. The three definitions share one axis, from human to beyond-human; only a quantity varies along it, and humans appear on it as the object surpassed. The technical report underneath the essay, however, states another set of judgments (Section 6.6): benchmark saturation measures mastery ``within the human-defined, human-verifiable knowledge boundaries,'' and an evaluation crisis is a serious possibility. The narrative of the capability axis and the evidence inside the reference frame come from the same authors; the essay carries the institute's disclaimer that its pieces should not be read as Google's official view.
+
+Status. Progress in capability is booked as progress of mind or standing --- the progress-transfer illusion of \emph{Two Different Goals} \cite{ref25}. In the ``not just a tool'' discourse it takes a direct form. Microsoft's report continues: ``Digital colleagues aren't just tools---they're teammates,'' and advises leaders to ``Hire your first digital employees'' \cite{ref8}. Salesforce's page separates prior software from AI agents: ``But these were just tools requiring human input, interpretation, and effort. AI agents are something altogether different. They don't just assist --- they act'' \cite{ref9}. Benioff wrote in \emph{TIME}: ``For the first time, technology isn't just offering tools for humans to do work. It's providing intelligent, scalable digital labor that performs tasks autonomously'' \cite{ref125}.
+
+The ``not just a tool'' argument rests on operational autonomy --- initiating action, managing projects, executing on its own. Sections 5.1--5.3 showed that operational autonomy does not transfer the subject of a practice. Two sentences of Microsoft's report, placed together, expose the contradiction: intelligence is a durable good available on demand, and at the same time an employable colleague. A good bought on demand has its purpose, verification, and accumulation in the buyer's hands; calling it a teammate changes the name, not the position of the three interfaces.
+
+The name is not innocent. Flathmann and colleagues' experiment (778 participants) found that presenting an LLM as a teammate rather than a tool significantly increases trust in it \cite{ref126}. The name raises trust, while the grounds of trust --- who sets the goal, who sets the standard, who answers for the result --- move not at all. Legal scholarship carries the same divide: Kolt treats ``virtual coworkers'' through the lens of agency law \cite{ref127}; Mik's reply is that ``AI agents are software---computer programs of varying complexity and reliability'' \cite{ref128}.
+
+The same line is drawn elsewhere. Liu Yongmou argues for positioning AI ``as an advanced tool, not as a subject equal to humans'' (author's translation) \cite{ref129}; Zhao Dingyang replies that claims of AI autonomy are ``an impressive-sounding misunderstanding'' (author's translation) \cite{ref130}; Duan Weiwen calls intelligent agents ``quasi-subjects,'' a conferred rather than inherent standing (author's translation) \cite{ref131}. Inside industry the same line is drawn: Suleyman writes, ``We should build AI for people; not to be a person,'' summarizing the line as ``Personality without personhood'' \cite{ref132}.
+
+The tool thesis's answer to intelligence fetishism can be stated in one sentence. Intelligence is not a thing that can be placed, measured, and worshipped; it holds relative to practice, and what can be pointed to is not where intelligence is but where the three interfaces are. For any claim about superintelligence, ask not how intelligent it is, but whose problem, whose standard, whose accumulation.
+
+\subsection{Replacement fear}
+
+The fear is real, and mostly not about oneself. Gallup's August 2026 survey records 27\% of employed Americans worrying technology could soon make their jobs obsolete \cite{ref11}. In Ipsos's 2026 survey across 32 countries, 35\% of working respondents said their current job could be replaced by AI within five years --- 52\% in China, 25\% in the United States \cite{ref133}. Yet the share who consider their own job loss likely within five years is 3--4\% in another Gallup survey \cite{ref134}; among about 9,700 Anthropic users, 10\% rated losing their own job as likely, while more than a third put a junior colleague's chance above 60\% --- ``respondents were on average more worried about job loss for others than for themselves'' \cite{ref135}. The fear is social: people fear a world in which everyone's work is taken.
+
+Replacement is also real, though as of 2026 it is structural. Using payroll data, Brynjolfsson, Chandar, and Chen found relative declines in employment for 22--25-year-olds in the most AI-exposed occupations: the paper of August 2025 reported 13\%, and the revised descriptive measure reached 19\% by June 2026, with the decline concentrated where AI automates rather than augments, and running through reduced hiring rather than layoffs. The authors state that ``these are descriptive patterns, not causal estimates of the effect of AI'' \cite{ref136}. Aggregate effects are far smaller: Danish administrative records show ``precise null effects'' on wages and hours two years after ChatGPT, ruling out effects above 2\%, with employers absorbing AI through task reorganization, ``including new tasks in content generation, AI oversight, and AI integration'' \cite{ref137}; in a survey of nearly 6,000 executives across the United States, the United Kingdom, Germany, and Australia, ``more than 90 percent of executives report no effect of AI use on employment over the past three years'' \cite{ref138}. A document from China's State Council Office in October 2026 frames replacement as something to be managed: ``effectively mitigate the employment-replacement impact of AI applications,'' and ``prudently manage the scope, intensity, and pace of AI applications in labor-intensive industries so as to minimize the impact on affected workers'' (author's translations) \cite{ref139}.
+
+One finding in this evidence bears on the thesis directly: human work is moving toward the three interfaces. Humlum and Vestergaard's ``AI oversight'' tasks; the IMF's line that jobs requiring ``human supervision over AI may experience a boost in productivity'' \cite{ref140}; Anthropic's ``human code review has become a new bottleneck''; METR's finding on merge requests --- these are sides of one thing. Once the attempt-link is handed to systems, the workload at the verification standard and the deployment gate grows on the human side. What the fear describes as ``people being replaced'' is, at task level, the migration of that link.
+
+The tool thesis answers replacement fear on two levels. The first is the unit of analysis. Behind the fear sits an unstated premise: if AI can do the work people do, the subject of the work has changed to AI. That treats a comparison of capability as a verdict of attribution --- who executes the behavior, and whose practice the work is, are not the same thing (Section 2.4). Whether work is human practice is decided by the three interfaces: who sets the goal, who sets the standard, who gates the output. The second is the rewriting of the question itself. Once the question is recast in terms of interfaces, the reasonable part of the fear acquires a precise name. It is not fear that subjecthood disappears; it is worry about who holds the interfaces and who takes the gains. Goal setting, in labor, is the management right; the verification standard is professional responsibility and quality control; the deployment gate is the power to adopt. Wherever these positions concentrate, the gains of AI concentrate. Brynjolfsson's Turing trap says the same thing: the imitation route manufactures substitutes and concentrates gains; the augmentation route manufactures complements \cite{ref17}. The fitting theory's ``closing window'' argument makes the same point: so long as institutions and product design keep humans in the loop with real control, the augmentation window stays open \cite{ref13}.
+
+The thesis does not promise no replacement. What it promises is this: what is replaced are tasks, not subjects --- unless the three interfaces are handed over with them. Zhao Dingyang's 2018 judgment, relayed from his student Wang Huimin and endorsed by him, runs close to the thesis: tools have always surpassed humans, ``people can always find other things to do,'' and ``the concept of labour is itself evolving'' (author's translations) \cite{ref141}. His 2026 supplement gives the other half: ``Technology begins as a human tool; when technology becomes a system that governs life, people become users governed by the technological system'' (author's translation) \cite{ref142}. The second half is precisely the case of all interfaces leaving human hands.
+
+\section{Falsification Clauses and the Attribution Protocol}
+
+\subsection{Falsification clauses}
+
+\begin{enumerate}
+\item \textbf{Migration of goal setting.} Should an activity appear whose problem space is posed by no human practice, whose output means nothing to any human practice, and which nonetheless sustains itself, then T1 is not on the human side and the thesis fails for that activity.
+\item \textbf{Migration of the verification standard.} Should a verification standard appear that stabilizes itself without human reference --- verifiers generated and self-calibrated by systems, their reliability independent of human-written verifiers, human-set anchors, or human-designed examinations, with the improvement stream not degrading after the removal of human reference --- the thesis fails. The available evidence runs the other way (Section 6.2); this clause tests the appearance of that contrary evidence.
+\item \textbf{Migration of the deployment gate.} Should a self-sustaining loop appear whose output circulates only among systems, used and evaluated by no human practice, the thesis fails. This is the same fact as the human-referential fitting theory's boundary of self-referential contamination, stated twice \cite{ref13}.
+\item \textbf{Irrelevance of the criteria.} If, in consistent usage, the position of the three interfaces is irrelevant to the verdict ``whose practice is this'' --- interfaces all on one side while the activity is attributed to the other, or the reverse --- the criteria lapse and the thesis must be re-formulated.
+\item \textbf{Priority in the literature.} If a work already exists that writes tool status as an attribution thesis with interface criteria and failure conditions, this paper's claim of incremental contribution is withdrawn and replaced by citation.
+\end{enumerate}
+
+\subsection{The attribution protocol}
+
+New cases need no revision of the thesis; they are located by three questions.
+
+Question one: who posed the problem. Identify who fixed the activity's problem space. A system posing its own tasks inside a human-given evaluation function counts as human-posed. Output that is meaningless to humans yet persists on its own is a counter-signal at this question.
+
+Question two: who set the standard. Identify the source of the verifiers, criteria, and anchors. Standards written by humans and executed by tools count as human-set. Verifiers self-generated by systems without human anchors are recorded as pressure at this question.
+
+Question three: where the output returned. Identify who used, evaluated, and recorded the results. Output entering human use and accumulation counts as human practice. Output circulating only among systems is a counter-signal at this question.
+
+The following four cases locate the protocol. A coding agent rewriting code for a team: problems from the team's tasks, standards from tests and review, output into the team's code base --- all three on the human side. The Darwin G\"odel Machine improving itself on human-selected benchmarks: questions one and two on the human side, each improvement judged by the benchmark; question three rests on human review, which separates ``solved the problem'' from ``scored highly on the evaluation function'' \cite{ref51}. AlphaEvolve improved the pipeline that trains the model underlying itself \cite{ref64} --- the case closest to self-reference --- while every improvement was judged by human-written evaluation functions and deployment was decided by humans. The Alp\"oge--Claude Riemann proof \cite{ref7}: question one on the human side --- selected and steered by Alp\"oge; question two thinnest, kernel checking only, with the author stating he has not mastered the surrounding mathematics; question three undecided, the mathematical community not yet accepting. All three questions locate the case, and it is the thinnest on human participation --- closest to falsification clauses one and three, yet not a counterexample. No case forced any change to the thesis.
+
+A case the three questions cannot locate is this paper's counterexample: it triggers the falsification clauses and marks the entry point of the next revision.
+
+\section{Place in the Human-Referential Fitting Theory of AGI}
+
+The human-referential fitting theory states three claims: at the concept level, AGI takes the open set of human practice as its reference; at the implementation level, the means of AGI is the fitting of human practice; at the normative level, AGI should be positioned as an augmentative tool \cite{ref13}. The third was, in the original theory, a normative choice. This paper supplies its descriptive ground: the tool is not only an aspiration for AI but AI's position within human practice; the position is fixed by the three interfaces; if the interfaces migrate, the position changes with them.
+
+The theory's four termination boundaries accordingly receive a reading at the level of attribution \cite{ref13}. The institutional boundary constrains what the loop may take from practice; it governs the purpose and accumulation links. Self-referential contamination is the name for the verification standard losing its human reference. Fitter overreach --- capability passing every teacher, leaving no human practice left to reference --- is the pressure the verification interface bears. The end of the practicing subject is the case of all three interfaces leaving human practice.
+
+The companion works stand to this paper as follows. \emph{Fitting the Practice: A Data Methodology for Frontier Model Training} handles how the flow of practice enters training \cite{ref143}; the three interfaces are the name, at the level of attribution, for the entrances through which the flow of practice enters the loop. \emph{Two Different Goals} separates the machine mind from artificial intelligence \cite{ref25}; this paper's criteria of attribution do not depend on the verdict on mind --- whether the system in the tool-position has a mind does not change the attribution of the practice, and the norm forbids placing a subject in the tool-position. \emph{Four Concepts, Four Types} registered four illicit forms, among them the locational and the promotion \cite{ref27}; in claims that ``AI is already the subject,'' the locational form places intelligence inside the system, and the promotion form takes the score for the intelligence. The crossing this paper adds is distinct from all four: taking the source of behavior for the subject of the practice.
+
+The place of recursive self-improvement in the theory is thereby fixed, and not for the first time: so long as the selection function takes human practice as its reference, RSI is the form that practice-fitting takes at the stage of loop automation, and the human role moves from the source of data to the source of the selection function --- a verdict already given publicly in the theory's analysis of the industry and cognition gap \cite{ref144}. The evidence of Section 5 says what that source concretely is --- goal setting, verification standard, deployment gate; the mechanism of Section 5.4 says why the source stays in human hands --- a loop that does not flow back into human practice is unsustainable.
+
+\section{Conclusion}
+
+This paper turned ``AI is a tool'' from a normative stance into a thesis: AI is always a tool. The tool is a position within a practice: the attempt-link runs through it; purpose, verification, and accumulation do not. Whether an activity carried out by a person using AI is that person's practice is decided by the position of the three interfaces --- who poses the problem, who sets the standard, where the output returns --- not by the system's operational autonomy, the novelty of its output, or the height of its capability; and ``always'' rests on two supports, the mind and the return.
+
+Three arguments support the thesis. Tools change the way a practice is carried out without changing its subject --- the shuttle that wove by itself and the four-color theorem both came before this discussion. Operational autonomy does not transfer the subject of a practice: recursive self-improvement drives the attempt-link to its limit, and the three interfaces remain on the human side. Discovery is not confirmation: recent AI-assisted discoveries pass the three-interface check item by item, and self-review is not confirmation. Two objections settled the thesis's structure: the three interfaces are criteria of attribution, not of status --- people occupy executant positions in countless practices while remaining subjects; and the division of labor deepens without moving attribution, because attribution follows the return --- a loop that does not flow back into human practice cannot last, with the falsification clauses guarding the boundary.
+
+For both discourses, the thesis gives one answer. Intelligence is not a thing; it holds relative to practice, and what can be pointed to is the position of the three interfaces, not the location of intelligence. Whether work will be replaced is not decided by comparing AI's capability with human capability; it is decided by who holds the interfaces in labor and who takes the gains. Both discourses took capability as the measure of status; the thesis replaced the measure with the interfaces.
+
+``AI is a tool'' is therefore neither an aspiration for AI nor a slight on AI; it is a statement of position and mechanism. AI is a tool not because it is not autonomous enough but because it has no mind; without a mind, however far autonomy runs, its position is that of a tool --- growth in autonomy constitutes no progress toward the mind, and progress does not transfer. And a loop that is to persist must flow back into human practice: the attempt-link can be handed to tools, while purpose, verification, and accumulation stay with people --- not a temporary defense but the condition of the loop's existence. The evidence therefore reads as one picture: handing the attempt-link to systems deepens human--machine symbiosis; output that leaves the interfaces is filtered out by practice itself. The defense named by the normative stance of the human-referential fitting theory acquires its mechanism: maintaining the return maintains, at once, the conditions of the thesis's truth and the conditions of the loop's existence.
+
+\section*{References}
+
+\begin{thebibliography}{150}\small
+
+\bibitem{ref1}
+Kwa T, et al. Measuring AI ability to complete long software tasks. arXiv:2503.14499v4, 2025. NeurIPS 2025.
+
+\bibitem{ref2}
+Cunningham T, Rush N, Whitfill P, Wijk H (METR). Independent assessment of AI R\&D acceleration at Anthropic in October 2026. 2026-11-05. \url{https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/}
+
+\bibitem{ref3}
+Brandom R. RSI is the new AGI --- and it's just as hard to pin down. TechCrunch, 2026-05-28. \url{https://techcrunch.com/2026/05/28/rsi-is-the-new-agi-and-its-just-as-hard-to-pin-down/}
+
+\bibitem{ref4}
+Google DeepMind. Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad. 2025-07-21.
+
+\bibitem{ref5}
+Harmonic. Aristotle achieves gold medal-level performance at the International Mathematical Olympiad, iOS app beta launch. 2025-07-28.
+
+\bibitem{ref6}
+OpenAI. On the Navier--Stokes Millennium Prize Problem. 2026-09-08.
+
+\bibitem{ref7}
+Alp"oge L. Untitled manuscript on a proof of the Riemann hypothesis and the Generalized Riemann Hypothesis. 2026-11-20. \url{https://alpo.ge/remark.pdf}
+
+\bibitem{ref8}
+Microsoft. 2025: The year the Frontier Firm is born. Work Trend Index, 2025-04-23. \url{https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born}
+
+\bibitem{ref9}
+Salesforce. What is digital labor? 2025-02-12. \url{https://www.salesforce.com/agentforce/digital-labor/}
+
+\bibitem{ref10}
+Bastian M. GPT-6 Astra is the first model making OpenAI willing to declare the ``AGI era.'' The Decoder, 2026-09-03 (updated 2026-09-08).
+
+\bibitem{ref11}
+Gallup (Saad L). More U.S. workers fear losing their jobs to technology. 2026-09-15.
+
+\bibitem{ref12}
+Pew Research Center. Globally, more people expect AI to cause job loss than growth. 2026-09-17.
+
+\bibitem{ref13}
+Yu Y. Fitting the practice, not the works: A human-referential theory of AGI (拟合实践，而非作品：AGI 人本拟合论). Zenodo: 10.5281/zenodo.23391808, 2026.
+
+\bibitem{ref25}
+Yu Y. Two different goals: Dissociating the machine mind from artificial intelligence (两个不同的目标：机器之心与人工智能的概念解绑). Zenodo: 10.5281/zenodo.23969047, 2026.
+
+\bibitem{ref14}
+Brey P. Disclosive computer ethics. ACM SIGCAS Computers and Society, 2000, 30(4). DOI: 10.1145/572260.572264
+
+\bibitem{ref15}
+Verbeek P P. Moralizing Technology: Understanding and Designing the Morality of Things. Chicago: University of Chicago Press, 2011.
+
+\bibitem{ref16}
+Farrell H, Gopnik A, Shalizi C R, Evans J. Large AI models are cultural and social technologies. Science, 2025, 387(6739): 1153--1156. DOI: 10.1126/science.adt9819
+
+\bibitem{ref17}
+Brynjolfsson E. The Turing trap: The promise \& peril of human-like artificial intelligence. Daedalus, 2022, 151(2): 272--287. DOI: 10.1162/daed\_a\_01915
+
+\bibitem{ref18}
+Bryson J J. Robots should be slaves. In: Wilks Y, ed. Close Engagements with Artificial Companions. Amsterdam: John Benjamins, 2010. DOI: 10.1075/nlp.8.11bry
+
+\bibitem{ref19}
+Sedlakova J, Trachsel M. Conversational artificial intelligence in psychotherapy: A new therapeutic tool or agent? The American Journal of Bioethics, 2023, 23(5). DOI: 10.1080/15265161.2022.2048739
+
+\bibitem{ref20}
+Nyholm S. Tools and/or agents? Reflections on Sedlakova and Trachsel's discussion of conversational artificial intelligence. The American Journal of Bioethics, 2023, 23(5). DOI: 10.1080/15265161.2023.2191053
+
+\bibitem{ref21}
+van Lingen M N, Giesbertz N A A, van Tintelen J P, Jongsma K R. Why we should understand conversational AI as a tool. The American Journal of Bioethics, 2023, 23(5). DOI: 10.1080/15265161.2023.2191039
+
+\bibitem{ref22}
+Symons J, Abumusab S. Social agency for artifacts: Chatbots and the ethics of artificial intelligence. Digital Society, 2024, 3. DOI: 10.1007/s44206-023-00086-8
+
+\bibitem{ref23}
+Kahl P. How continuity distinguishes autonomy from agency in agentic AI. Discover Artificial Intelligence, 2026, 6(1). DOI: 10.1007/s44163-026-01675-5
+
+\bibitem{ref24}
+Aristotle. Politics, Book I. Trans. B. Jowett (MIT Classics); trans. H. Rackham (Loeb Classical Library).
+
+\bibitem{ref26}
+Matthias A. The responsibility gap: Ascribing responsibility for the actions of learning automata. Ethics and Information Technology, 2004, 6(3). DOI: 10.1007/s10676-004-3422-1
+
+\bibitem{ref27}
+Yu Y. Four concepts, four types: Levels, boundaries, and a translation protocol for intelligence, human intelligence, artificial intelligence, and AGI (四个概念，四种类型). Zenodo: 10.5281/zenodo.24096361, 2026.
+
+\bibitem{ref85}
+Shumailov I, Shumaylov Z, Zhao Y, et al. AI models collapse when trained on recursively generated data. Nature, 2024, 631: 755--759. DOI: 10.1038/s41586-024-07566-y
+
+\bibitem{ref58}
+Zhang X, et al. Who verifies the verifier? Co-evolving inspectable graders with self-improving agents. arXiv:2610.11464, 2026.
+
+\bibitem{ref145}
+Kant I. Groundwork of the Metaphysics of Morals. 1785 (Gregor trans., Cambridge University Press, 1997). G 4:440.
+
+\bibitem{ref150}
+Franz T. Kant and the designation of AI as autonomous or heteronomous. ECPR General Conference, Krak\'ow, 2026.
+
+\bibitem{ref77}
+Bradshaw J M, et al. The seven deadly myths of ``autonomous systems.'' IEEE Intelligent Systems, 2013, 28(3): 54--61. DOI: 10.1109/MIS.2013.70
+
+\bibitem{ref147}
+Dworkin G. The Theory and Practice of Autonomy. Cambridge: Cambridge University Press, 1988. DOI: 10.1017/CBO9780511625206
+
+\bibitem{ref148}
+Bai Y, et al. Training a helpful and harmless assistant with reinforcement learning from human feedback. arXiv:2204.05862, 2022.
+
+\bibitem{ref59}
+Huang C, Liu H, Zheng T, et al. G-Zero: Self-play for open-ended generation from zero data. arXiv:2605.09959, 2026.
+
+\bibitem{ref146}
+Frankfurt H G. Freedom of the will and the concept of a person. Journal of Philosophy, 1971, 68(1): 5--20. DOI: 10.2307/2024717
+
+\bibitem{ref149}
+Prunkl C. Human autonomy in the age of artificial intelligence. Nature Machine Intelligence, 2022, 4(2): 99--101. DOI: 10.1038/s42256-022-00449-9
+
+\bibitem{ref45}
+Suchman L A, Thimm C. ``There is no such thing as a machine that acts outside of relations with humans.'' Human-Machine Communication, 2024, 9: 25--35. DOI: 10.30658/hmc.9.2
+
+\bibitem{ref28}
+Xunzi. Quanxue (勸學篇, ``An exhortation to learning''), with Yang Jing's commentary. Wikisource. \url{https://zh.wikisource.org/wiki/荀子/勸學篇}
+
+\bibitem{ref29}
+Marx K. Capital, vol. 1, ch. 5, ``The labour process and the process of valorization.'' Chinese edition in Marx-Engels Collected Works vol. 23. \url{https://www.marxists.org/chinese/marx-engels/23/015.htm}
+
+\bibitem{ref30}
+Engels F. The part played by labour in the transition from ape to man. Chinese edition. \url{https://www.marxists.org/chinese/engels/marxist.org-chinese-engels-1875a.htm}
+
+\bibitem{ref31}
+Langley P, Simon H A, Bradshaw G L, Zytkow J M. Scientific Discovery: Computational Explorations of the Creative Processes. Cambridge, MA: MIT Press, 1987.
+
+\bibitem{ref32}
+Simon H A. Machine discovery. Foundations of Science, 1995, 1(2). DOI: 10.1007/BF00124609
+
+\bibitem{ref33}
+Gillies D. Artificial Intelligence and Scientific Method. Oxford: Oxford University Press, 1996.
+
+\bibitem{ref34}
+Zhuangzi. Tiandi (天地, ``Heaven and earth''), the gardener of Hanyin. Wikisource. \url{https://zh.wikisource.org/wiki/莊子/天地}
+
+\bibitem{ref35}
+Heidegger M. The Question Concerning Technology and Other Essays. Trans. W. Lovitt. New York: Harper \& Row, 1977.
+
+\bibitem{ref36}
+Latour B. Where are the missing masses? The sociology of a few mundane artifacts. In: Bijker W E, Law J, eds. Shaping Technology/Building Society. Cambridge, MA: MIT Press, 1992: 225--258.
+
+\bibitem{ref37}
+Akrich M. The de-scription of technical objects. In: Bijker W E, Law J, eds. Shaping Technology/Building Society. Cambridge, MA: MIT Press, 1992: 205--224.
+
+\bibitem{ref38}
+Pickering A. The mangle of practice: Agency and emergence in the sociology of science. American Journal of Sociology, 1993, 99(3). DOI: 10.1086/230316
+
+\bibitem{ref39}
+Barad K. Posthumanist performativity: Toward an understanding of how matter comes to matter. Signs, 2003, 28(3). DOI: 10.1086/345321
+
+\bibitem{ref40}
+Stiegler B. Technics and Time, 1: The Fault of Epimetheus. Trans. Beardsworth R, Collins G. Stanford: Stanford University Press, 1998.
+
+\bibitem{ref41}
+Ihde D. Technology and the Lifeworld: From Garden to Earth. Bloomington: Indiana University Press, 1990.
+
+\bibitem{ref42}
+Leontyev A N. Activity, Consciousness, and Personality. Trans. Hall M J. Englewood Cliffs: Prentice-Hall, 1978.
+
+\bibitem{ref43}
+Engeström Y. Learning by Expanding: An Activity-Theoretical Approach to Developmental Research. 2nd ed. Cambridge: Cambridge University Press, 2015. DOI: 10.1017/CBO9781139814744
+
+\bibitem{ref44}
+Clark A, Chalmers D. The extended mind. Analysis, 1998, 58(1). DOI: 10.1093/analys/58.1.7
+
+\bibitem{ref46}
+Nyholm S. Attributing agency to automated systems: Reflections on human--robot collaborations and responsibility-loci. Science and Engineering Ethics, 2018, 24(4). DOI: 10.1007/s11948-017-9943-x
+
+\bibitem{ref47}
+Schulz-Schaeffer I. Why generative AI is different from designed technology regarding task-relatedness, user interaction, and agency. Big Data \& Society, 2025, 12(3). DOI: 10.1177/20539517251367452
+
+\bibitem{ref48}
+Floridi L, Sanders J W. On the morality of artificial agents. Minds and Machines, 2004, 14(3). DOI: 10.1023/B:MIND.0000035461.63578.9d
+
+\bibitem{ref49}
+Bort J. Anthropic warns that it's very close to RSI capability, aka self-building AI. TechCrunch, 2026-11-02. \url{https://techcrunch.com/2026/11/02/anthropic-warns-that-its-very-close-to-rsi-capability-aka-self-building-ai/}
+
+\bibitem{ref50}
+Favaro M, Clark J. When AI builds itself: Our progress toward recursive self-improvement, and its implications. Anthropic Institute, 2026 (updated 2026-09-18). \url{https://anthropic.com/institute/recursive-self-improvement}
+
+\bibitem{ref51}
+Zhang J, et al. Darwin Gödel Machine: Open-ended evolution of self-improving agents. arXiv:2505.22954, 2025.
+
+\bibitem{ref52}
+Hu S, et al. Automated design of agentic systems. arXiv:2408.08435, 2024.
+
+\bibitem{ref53}
+Lange R T, et al. ShinkaEvolve: Towards open-ended and sample-efficient program evolution. arXiv:2509.19349, 2025.
+
+\bibitem{ref54}
+Zhao A, et al. Absolute Zero: Reinforced self-play reasoning with zero data. arXiv:2505.03335, 2025.
+
+\bibitem{ref55}
+Huang C, et al. R-Zero: Self-evolving reasoning LLM from zero data. arXiv:2508.05004, 2025.
+
+\bibitem{ref56}
+Zhang D, et al. Veritas: A verifier generation harness for agent tasks. arXiv:2611.13336, 2026.
+
+\bibitem{ref57}
+Song Y, et al. Mind the gap: Examining the self-improvement capabilities of large language models. ICLR 2025. arXiv:2412.02674.
+
+\bibitem{ref60}
+Cai X, et al. No second run: Does RSI stop at frontier pre-training? arXiv:2611.10719, 2026.
+
+\bibitem{ref61}
+Yuan Y, Ding R, Fang S, et al. EVA-RSI: Recursive self-improvement of video evaluators for judging temporal quality. arXiv:2611.23890, 2026.
+
+\bibitem{ref62}
+Huang W, et al. Learning the task or learning the verifier? Rethinking criteria exposure in embodied self-improvement. arXiv:2611.08318, 2026.
+
+\bibitem{ref63}
+Wahi V. LLM-as-a-judge is not an oracle: Why self-improving agents need deterministic guardrails. arXiv:2609.02246, 2026.
+
+\bibitem{ref64}
+Novikov A, et al. AlphaEvolve: A coding agent for scientific and algorithmic discovery. arXiv:2506.13131, 2025.
+
+\bibitem{ref65}
+Prime Intellect. Model Factory. 2026-11-18. \url{https://www.primeintellect.ai/blog/introducing-model-factory}
+
+\bibitem{ref66}
+Kirgis P, Kapoor S, et al. Can AI agents conduct open-ended AI research? Early evidence from two case studies. arXiv:2607.27191, 2026.
+
+\bibitem{ref67}
+Kim M. AI's recursive self-improvement might not come so quickly after all. MIT Technology Review, 2026-08-18. \url{https://www.technologyreview.com/2026/08/18/1142188/}
+
+\bibitem{ref68}
+Cunningham T, et al. (Elasticity Institute, with administrative and financial support from METR). The economics of recursive self-improvement. arXiv:2609.15802, 2026.
+
+\bibitem{ref69}
+Uth M. Ex-DeepMind VP Vinyals says AI self-improvement is coming but won't trigger an intelligence explosion. The Decoder, 2026-09-11. \url{https://the-decoder.com/ex-deepmind-vp-vinyals-says-ai-self-improvement-is-coming-but-wont-trigger-an-intelligence-explosion/}
+
+\bibitem{ref70}
+Sparrow R. Killer robots. Journal of Applied Philosophy, 2007, 24(1). DOI: 10.1111/j.1468-5930.2007.00346.x
+
+\bibitem{ref71}
+Santoni de Sio F, van den Hoven J. Meaningful human control over autonomous systems: A philosophical account. Frontiers in Robotics and AI, 2018, 5. DOI: 10.3389/frobt.2018.00015
+
+\bibitem{ref72}
+Santoni de Sio F, Mecacci G. Four responsibility gaps with artificial intelligence: Why they matter and how to address them. Philosophy \& Technology, 2021, 34. DOI: 10.1007/s13347-021-00450-x
+
+\bibitem{ref73}
+Coeckelbergh M. Artificial intelligence, responsibility attribution, and a relational justification of explainability. Science and Engineering Ethics, 2020, 26. DOI: 10.1007/s11948-019-00146-8
+
+\bibitem{ref74}
+Bainbridge L. Ironies of automation. Automatica, 1983, 19(6). DOI: 10.1016/0005-1098(83)90046-8
+
+\bibitem{ref75}
+Elish M C. Moral crumple zones: Cautionary tales in human-robot interaction. Engaging Science, Technology, and Society, 2019, 5. DOI: 10.17351/ests2019.260
+
+\bibitem{ref76}
+Rubel A, Castro C, Pham A. Agency laundering and information technologies. Ethical Theory and Moral Practice, 2019, 22(4). DOI: 10.1007/s10677-019-10030-w
+
+\bibitem{ref78}
+Kim T, Hinds P. Who should I blame? Effects of autonomy and transparency on attributions in human-robot interaction. RO-MAN 2006. DOI: 10.1109/ROMAN.2006.314398
+
+\bibitem{ref79}
+Furlough C, Stokes T, Gillan D J. Attributing blame to robots: I. The influence of robot autonomy. Human Factors, 2021, 63(4). DOI: 10.1177/0018720819880641
+
+\bibitem{ref80}
+Qin Y, Zhou W A, Zhong B. Blame games: Who is to blame when things go wrong, human or AI? CHI EA '25, 2025. DOI: 10.1145/3706599.3719949
+
+\bibitem{ref81}
+Tsumura T, Yamada S. Effects of knowledge and importance on responsibility in human-AI decision making. Scientific Reports, 2025, 16: 2670. DOI: 10.1038/s41598-025-32513-w
+
+\bibitem{ref82}
+OpenAI. Research acceleration: The jagged frontier. Report, 2026-11. \url{https://openai.com/index/research-acceleration-jagged-frontier/}
+
+\bibitem{ref83}
+Sakana AI. Recursive self-improvement through collective intelligence. 2026-10-12. \url{https://sakana.ai/mass/}
+
+\bibitem{ref84}
+Whitfill P, et al. (METR). Many SWE-bench-passing PRs would not be merged into main. 2026-03-10. \url{https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/}
+
+
+\bibitem{ref151}
+Licklider J C R. Man-computer symbiosis. IRE Transactions on Human Factors in Electronics, 1960, HFE-1: 4--11.
+
+\bibitem{ref86}
+Appel K, Haken W. Every planar map is four colorable. Part I: Discharging. Illinois Journal of Mathematics, 1977, 21(3). DOI: 10.1215/ijm/1256049011
+
+\bibitem{ref87}
+Tymoczko T. The four-color problem and its philosophical significance. Journal of Philosophy, 1979, 76(2). DOI: 10.2307/2025976
+
+\bibitem{ref88}
+Gonthier G. Formal proof --- The four-color theorem. Notices of the AMS, 2008, 55(11).
+
+\bibitem{ref89}
+Humphreys P. Extending Ourselves: Computational Science, Empiricism, and Scientific Method. Oxford: Oxford University Press, 2004.
+
+\bibitem{ref90}
+Hubert T, Mehta R, et al. Olympiad-level formal mathematical reasoning with reinforcement learning. Nature, 2026, 651: 607--613. DOI: 10.1038/s41586-025-09833-y
+
+\bibitem{ref91}
+Romera-Paredes B, et al. Mathematical discoveries from program search with large language models. Nature, 2024, 625. DOI: 10.1038/s41586-023-06924-6
+
+\bibitem{ref92}
+Guevara A, Lupsasca A, Skinner D, Strominger A, Weil K (on behalf of OpenAI). Single-minus gluon tree amplitudes are nonzero. arXiv:2602.12176, 2026.
+
+\bibitem{ref93}
+4gravitons (blog). About the OpenAI amplitudes paper (but not as much as you'd like). 2026-03-13. \url{https://4gravitons.com/2026/03/13/about-the-openai-amplitudes-paper-but-not-as-much-as-youd-like/}
+
+\bibitem{ref94}
+Gottweis J, et al. Accelerating scientific discovery with Co-Scientist. Nature, 2026, 655. DOI: 10.1038/s41586-026-10644-y
+
+\bibitem{ref95}
+Xu, et al. A generative AI-discovered TNIK inhibitor for idiopathic pulmonary fibrosis: A randomized phase 2a trial. Nature Medicine, 2025, 31(8). DOI: 10.1038/s41591-025-03743-2
+
+\bibitem{ref96}
+Degrave J, et al. Magnetic control of tokamak plasmas through deep reinforcement learning. Nature, 2022, 602. DOI: 10.1038/s41586-021-04301-9
+
+\bibitem{ref97}
+Seo J, et al. Avoiding fusion plasma tearing instability with deep reinforcement learning. Nature, 2024, 626. DOI: 10.1038/s41586-024-07024-9
+
+\bibitem{ref98}
+Royal Swedish Academy of Sciences. The Nobel Prize in Chemistry 2024. Press release, 2024-10-09. \url{https://www.nobelprize.org/prizes/chemistry/2024/press-release/}
+
+\bibitem{ref99}
+Kakaes K. AI has solved one of math's \$1 million Millennium Prize problems. Quanta Magazine, 2026-09-08.
+
+\bibitem{ref100}
+Bloom T. Changes to the Erdős problems web site. Guest post on What's new (Terence Tao's blog), 2026-10-06. \url{https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/}
+
+\bibitem{ref101}
+Buckmaster T. Statement. 2026-09-07. \url{https://www.cims.nyu.edu/~tristanb/statement.pdf}
+
+\bibitem{ref102}
+OpenAI. An OpenAI model has disproved a central conjecture in discrete geometry. 2026-05-20. \url{https://openai.com/index/model-disproves-discrete-geometry-conjecture/}
+
+\bibitem{ref103}
+Kakaes K. Why the legendary Erdős problems are falling to AI. Quanta Magazine, 2026-08-03.
+
+\bibitem{ref104}
+Rubinstein M. Alpöge--Claude proof of the Generalized Riemann Hypothesis (verification record page). 2026-11. \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/}
+
+\bibitem{ref152}
+Lean FRO, Mathlib Initiative. Lean verification of the Riemann Hypothesis (joint statement). 2026-11-21. \url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}
+
+\bibitem{ref153}
+Sahay A, Sawin W, Silberman L. G.R.H. Polymath. 2026-11-24. \url{https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/}
+
+\bibitem{ref154}
+Naskręcki B. Riemann hypothesis revision status (record). 2026-11-28. \url{https://nasqret.github.io/riemann-rev/}
+
+\bibitem{ref105}
+Castelvecchi D. Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis. Nature News, 2026-11-20. DOI: 10.1038/d41586-026-03812-7
+
+\bibitem{ref106}
+Leeman J, Liu Y, Stiles J, Lee S B, Bhatt P, Schoop L M, Palgrave R G. Challenges in high-throughput inorganic materials prediction and autonomous synthesis. PRX Energy, 2024, 3: 011002. DOI: 10.1103/PRXEnergy.3.011002
+
+\bibitem{ref107}
+Szymanski N J, et al. Author correction: An autonomous laboratory for the accelerated synthesis of inorganic materials. Nature, 2026, 650: E1. DOI: 10.1038/s41586-025-09992-y
+
+\bibitem{ref108}
+OpenAI. Our First Proof submissions. 2026-02-20. \url{https://openai.com/index/first-proof-submissions/}
+
+\bibitem{ref109}
+Sakana AI. The AI Scientist generates its first peer-reviewed scientific publication. 2025-03-12. \url{https://sakana.ai/ai-scientist-first-publication/}
+
+\bibitem{ref110}
+Lu, et al. Towards end-to-end automation of AI research. Nature, 2026, 651: 914--919. DOI: 10.1038/s41586-026-10265-5
+
+\bibitem{ref111}
+Beel J, Kan M Y, Baumgart M. Evaluating Sakana's AI Scientist: Bold claims, mixed results, and a promising future? ACM SIGIR Forum, 2025, 59(1): 1--20. DOI: 10.1145/3769733.3769747
+
+\bibitem{ref112}
+Thaler v. Vidal, 43 F.4th 1207 (Fed. Cir. 2022).
+
+\bibitem{ref113}
+Thaler v. Comptroller-General of Patents, Designs and Trade Marks [2023] UKSC 49.
+
+\bibitem{ref114}
+Thaler v. Perlmutter, 687 F. Supp. 3d 140 (D.D.C. 2023), aff'd, No. 23-5233 (D.C. Cir. 2025).
+
+\bibitem{ref115}
+U.S. Copyright Office. Copyright and Artificial Intelligence, Part 2: Copyrightability. Report, 2025-01-29.
+
+\bibitem{ref116}
+Beijing Internet Court. Civil judgment (2023) Jing 0491 Min Chu No. 11279. 2023-11 (in Chinese).
+
+\bibitem{ref117}
+Alper J, et al. (Leiden Declaration Working Group). Leiden Declaration on Artificial Intelligence and Mathematics. 2026-06-02. DOI: 10.5281/zenodo.20302944
+
+\bibitem{ref118}
+Genewein T, et al. From AGI to ASI. Google DeepMind technical report, arXiv:2606.12683v3, 2026.
+
+\bibitem{ref119}
+Zhou L P. The philosophical character of intelligence fetishism and its critique (智能拜物教的哲学性质与批判超越). Zhexue Yanjiu (Philosophical Researches), 2021(8): 41--50 (in Chinese).
+
+\bibitem{ref120}
+Lan J. From intelligence fetishism to algorithmic value: The mode of production and internal contradictions of digital capitalism (从智能拜物教到算法价值). Dangdai Shijie yu Shehuizhuyi (Contemporary World and Socialism), 2023(5): 15--23 (in Chinese). DOI: 10.16502/j.cnki.11-3404/d.2023.05.002
+
+\bibitem{ref121}
+Cave S. The problem with intelligence: Its value-laden history and the future of AI. AIES '20, 2020. DOI: 10.1145/3375627.3375813
+
+\bibitem{ref122}
+Benjamin R. The new artificial intelligentsia. Los Angeles Review of Books, 2024-10-18. \url{https://lareviewofbooks.org/article/the-new-artificial-intelligentsia}
+
+\bibitem{ref123}
+Marx K. Capital, vol. 1, ch. 1, \S 4, ``The fetishism of the commodity and its secret.'' Chinese edition in Marx-Engels Collected Works vol. 23. \url{https://www.marxists.org/chinese/marx/capital/01.htm}
+
+\bibitem{ref124}
+Genewein T. What comes after AGI? From AGI to superintelligence. DeepMind Institute, 2026-11-19. \url{https://institute.deepmind.com/essays/what-comes-after-agi/}
+
+\bibitem{ref125}
+Benioff M. How new digital workers will lead to an unlimited age. TIME, 2024-11-25.
+
+\bibitem{ref126}
+Flathmann C, McNeese N J, Sengupta S, Johnson E. Exploring trust, acceptance, and behavioral differences when humans collaborate with large language models as tools and teammates. ACM Transactions on Interactive Intelligent Systems, 2025, 15(4). DOI: 10.1145/3764591
+
+\bibitem{ref127}
+Kolt N. Governing AI agents. Notre Dame Law Review, 2026, 101: 335.
+
+\bibitem{ref128}
+Mik E. AI agents: Tools or \ldots{} actors? JOTWELL Contracts, 2025-11-10. \url{https://contracts.jotwell.com/ai-agents-tools-or-actors}
+
+\bibitem{ref129}
+Liu Y M. The agent from a finitist perspective (lecture transcript). Aisixiang, 2026-09-01 (in Chinese). \url{https://www.aisixiang.com/data/182048.html}
+
+\bibitem{ref130}
+Chen Y J. How does philosophy think about AI ethics and cognition? Chinese Academy of Social Sciences website, 2025-05-13 (in Chinese). \url{https://www.cass.cn/keyandongtai/guoqingdiaoyan/202505/t20250513_5873596.shtml}
+
+\bibitem{ref131}
+Duan W W. The moral code of artificial intelligence and ethical embedding. Guangming Daily, 2017-09-04 (in Chinese).
+
+\bibitem{ref132}
+Suleyman M. Seemingly conscious AI is coming. 2025-08-19. \url{https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming}
+
+\bibitem{ref133}
+Ipsos. AI Monitor 2026. 2026-06.
+
+\bibitem{ref134}
+Gallup (Makridis C). Using AI more does not reassure workers, managers do. 2026-09-09.
+
+\bibitem{ref135}
+Anthropic. Anthropic Economic Index report: Cadences. 2026-06-26. \url{https://www.anthropic.com/research/economic-index-june-2026-report}
+
+\bibitem{ref136}
+Brynjolfsson E, Chandar B, Chen R. Canaries in the coal mine? Six facts about the recent employment effects of artificial intelligence. Stanford Digital Economy Lab Working Paper, 2025-08 (revised 2026-08-12).
+
+\bibitem{ref137}
+Humlum A, Vestergaard E. Still waters, rapid currents: Early labor market transformation under generative AI. NBER Working Paper 33777, 2025 (revised 2026-03).
+
+\bibitem{ref138}
+Yotzov V, et al. Firm data on AI. NBER Working Paper 34836, 2026-02 (survey figures as reported in the NBER Digest, May 2026).
+
+\bibitem{ref139}
+General Office of the State Council (China). Opinions on adapting to the development of artificial intelligence technology and helping to build an employment-friendly mode of development (Guobanfa [2026] No. 29). 2026-10-16 (in Chinese).
+
+\bibitem{ref140}
+Cazzaniga M, et al. Gen-AI: Artificial intelligence and the future of work. IMF Staff Discussion Note SDN/2024/001, 2024.
+
+\bibitem{ref141}
+Zhao Z Y. Is artificial intelligence a fatal problem? Kaifang Shidai (Open Times), 2018(6) (in Chinese).
+
+\bibitem{ref142}
+Zhao Z Y. Can AI truly surpass humans? Guangming Daily interview. Xinhuanet, 2026-10-10 (in Chinese).
+
+\bibitem{ref143}
+Yu Y. Fitting the practice: A data methodology for frontier model training (拟合实践：前沿模型训练的数据方法论). Zenodo: 10.5281/zenodo.23488465, 2026.
+
+\bibitem{ref144}
+Yu Y. The industry has moved ahead, and the definition of AGI has stayed put: Evidence of a three-layer lag. YYG Strategy Lab blog, 2026-11-27. \url{https://yuyuguilab.github.io/zh/technology/practice-ahead-of-definition/}
+
+\end{thebibliography}
+\end{document}
