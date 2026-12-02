@@ -25,7 +25,18 @@ Requires [Tectonic](https://tectonic.typesetting.com/). Both editions compile wi
 
 ## Cite
 
-BibTeX entry will be added upon Zenodo deposit.
+Yugui Yu. *AI Is Always a Tool: Operational Autonomy and Practice Attribution*. Zenodo, v1.0.3. doi:[10.5281/zenodo.24744012](https://doi.org/10.5281/zenodo.24744012) (concept DOI; resolves to the latest version)
+
+```bibtex
+@article{yu2026tool,
+  author  = {Yugui Yu},
+  title   = {AI Is Always a Tool: Operational Autonomy and Practice Attribution},
+  journal = {Zenodo},
+  year    = {2026},
+  doi     = {10.5281/zenodo.24744012},
+  url     = {https://doi.org/10.5281/zenodo.24744012}
+}
+```
 
 ## License
 
