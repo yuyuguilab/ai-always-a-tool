@@ -9,11 +9,11 @@
   ],
   "description": "'AI is always a tool': the normative stance of the human-referential fitting theory of AGI restated as a falsifiable thesis of practice attribution. The tool is a position within a practice: an activity carried out with AI systems is human practice whenever the three interfaces --- goal setting, verification standard, and deployment gate --- remain on the human side, while operational autonomy, output novelty, and capability do not move it; a system without a mind stays at the tool position however autonomous it becomes. Three arguments support the thesis: tools change how a practice is carried out, not whose practice it is; operational autonomy does not transfer the subject of a practice, tested against recursive self-improvement (RSI); and discovery is not confirmation, checked item by item against recent AI-assisted scientific discoveries. The slave objection and the circularity objection are answered. The mechanism of return explains why loops that do not flow back into human practice are unsustainable, with human-machine symbiosis as the stable form. The thesis then answers intelligence fetishism and the fear of job replacement, and closes with five falsification clauses and a three-question attribution protocol. Bilingual preprint (Chinese and English).",
   "access_right": "open",
-  "license": "CC-BY-4.0",
+  "license": "cc-by-4.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "version": "v1.0.0",
-  "language": "zho + eng",
+  "language": "eng",
   "keywords": ["AI as a tool", "practice attribution", "operational autonomy", "machine mind", "recursive self-improvement", "AI-assisted scientific discovery", "discovery and confirmation", "human-machine symbiosis", "intelligence fetishism", "replacement fear", "human-referential fitting theory", "AGI"],
   "related_identifiers": [
     {
