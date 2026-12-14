@@ -1,5 +1,5 @@
 {
-  "title": "AI Is Always a Tool: Operational Autonomy and Practice Attribution（AI 永远是工具：操作自主性与实践归属）",
+  "title": "AI Is Always a Tool: Operational Autonomy and Practice Attribution",
   "creators": [
     {
       "name": "Yu, Yugui",
@@ -7,19 +7,98 @@
       "orcid": "0009-0001-7217-4179"
     }
   ],
-  "description": "'AI is always a tool': the normative stance of the human-referential fitting theory of AGI restated as a falsifiable thesis of practice attribution. The tool is a position within a practice: an activity carried out with AI systems is human practice whenever the three interfaces --- goal setting, verification standard, and deployment gate --- remain on the human side, while operational autonomy, output novelty, and capability do not move it; a system without a mind stays at the tool position however autonomous it becomes. Three arguments support the thesis: tools change how a practice is carried out, not whose practice it is; operational autonomy does not transfer the subject of a practice, tested against recursive self-improvement (RSI); and discovery is not confirmation, checked item by item against recent AI-assisted scientific discoveries. The slave objection and the circularity objection are answered. The mechanism of return explains why loops that do not flow back into human practice are unsustainable, with human-machine symbiosis as the stable form. The thesis then answers intelligence fetishism and the fear of job replacement, and closes with five falsification clauses and a three-question attribution protocol. Bilingual preprint (Chinese and English).",
+  "description": "“AI is a tool” is a normative stance within the human-referential fitting theory of AGI. Recent capacity gains, recursive self-improvement, and AI-assisted scientific discovery confront that stance with a question a norm cannot answer: systems already act autonomously. Are they still tools? This paper argues that the stance is not merely a norm but a fact. (1) The thesis: the tool is a position within a practice. An activity carried out by a person using AI systems is that person's practice: the interfaces that decide attribution, namely who poses the problem (goal setting), who sets the standard (verification), and where the output returns (deployment gate), all sit on the side of human practice; operational autonomy, the novelty of the output, and the level of capability do not move it. AI's position is that of a tool, always: however autonomous it becomes, so long as it has no mind. (2) Three arguments: tools change how a practice is carried out, not whose practice it is; the recursive-self-improvement loop is a practice flow in form, while the three interfaces remain, empirically, on the human side; and discovery is not confirmation (recent AI-assisted discoveries pass the three-interface check item by item). (3) Mechanism and boundaries: a loop that does not flow back into human practice is unsustainable, verifiers deprived of corrective signal degrade, models trained on recursively generated data collapse, and output that never enters use and accumulation cannot grow a next step. Flowing back into practice, and into new practice, is the form human--machine symbiosis takes. The slave objection fails: people occupy executant positions in countless practices while remaining subjects; practice attribution is not status attribution. Five falsification clauses and a three-question attribution protocol close the paper. (4) Application: intelligence fetishism treats intelligence as a self-sufficient thing; replacement fear treats a comparison of capability as a verdict of attribution; both are answered by the same distinction.",
   "access_right": "open",
   "license": "cc-by-4.0",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "v1.0.3",
+  "version": "v1.1.0",
   "language": "eng",
-  "keywords": ["AI as a tool", "practice attribution", "operational autonomy", "machine mind", "recursive self-improvement", "AI-assisted scientific discovery", "discovery and confirmation", "human-machine symbiosis", "intelligence fetishism", "replacement fear", "human-referential fitting theory", "AGI"],
+  "keywords": [
+    "AI as a tool",
+    "AI agents",
+    "operational autonomy",
+    "machine autonomy",
+    "machine mind",
+    "practice attribution",
+    "recursive self-improvement",
+    "AI-assisted scientific discovery",
+    "discovery and confirmation",
+    "human-machine symbiosis",
+    "intelligence fetishism",
+    "replacement fear",
+    "goal setting",
+    "deployment gate",
+    "artificial general intelligence",
+    "AGI",
+    "human-referential fitting theory",
+    "人工智能体",
+    "操作自主性",
+    "机器之心",
+    "实践归属",
+    "递归自我改进",
+    "智能拜物教",
+    "替代恐惧",
+    "人本拟合论"
+  ],
   "related_identifiers": [
     {
       "identifier": "https://github.com/yuyuguilab/ai-always-a-tool",
       "relation": "isSupplementTo",
       "resource_type": "dataset"
+    },
+    {
+      "identifier": "10.5281/zenodo.23391808",
+      "relation": "references",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.5281/zenodo.23969047",
+      "relation": "references",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.5281/zenodo.24096361",
+      "relation": "references",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.5281/zenodo.23488465",
+      "relation": "references",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "https://yuyuguilab.github.io/",
+      "relation": "references",
+      "resource_type": "publication"
+    }
+  ],
+  "additional_descriptions": [
+    {
+      "description": "Manuscript in English and Chinese editions (paper.pdf / paper_zh.pdf), licensed CC BY 4.0; the two editions are parallel translations. Author contact: they4897@gmail.com. The paper is part of the human-referential fitting theory program (concept DOI 10.5281/zenodo.23391808). The thesis is stated as a strong claim with five falsifiability clauses and a three-question attribution protocol (Section 9). Quotations from English-language sources are restored to the original wording.",
+      "type": {
+        "id": "notes"
+      }
+    },
+    {
+      "description": "“AI 是工具”在 AGI 人本拟合论中是一项规范立场。近年 AI 的能力增长、递归自我改进与科学发现，使它面对一个规范立场回答不了的质疑：系统已经在自主行动，它还是工具吗？本文论证这一立场不只是规范，也是事实。（1）论断：工具是实践中的位置。人使用 AI 系统的活动是人的实践：问题由谁提出（目标设定），标准由谁定（检验标准），产出回到哪里（部署把关），三个接点在人的一侧；操作自主性、产出的新颖性与能力的高低都不改变归属。AI 的位置永远是工具：无论多么自主，只要没有心。（2）三个论证：工具改变实践方式而不改变实践主体；递归自我改进的回路在形态上是实践流，而三个接点在经验上位于人的一侧；发现不等于确认，近年 AI 参与的科学发现逐项经得起三个接点的核对。 （3）机制与边界：凡不回流人的实践的回路不可持续，失去纠正信号的验证器会退化，递归生成的数据会坍塌，进不了使用与积累的产出长不出下一步。回流实践、进入新的实践，是人机共生的形态。奴隶反驳不成立：人在无数实践中处在执行的位置而始终是主体，归属判据不是地位判据；文末给出五条证伪条款与三问归属协议。（4）应用：智能拜物教把智能当作自足的物，替代恐惧把能力的比较当作归属的判定，两者由同一个区分回答。",
+      "type": {
+        "id": "abstract"
+      },
+      "lang": {
+        "id": "zho"
+      }
+    }
+  ],
+  "additional_titles": [
+    {
+      "title": "AI 永远是工具：操作自主性与实践归属",
+      "lang": {
+        "id": "zho"
+      },
+      "type": {
+        "id": "translated-title"
+      }
     }
   ]
 }
