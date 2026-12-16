@@ -29,7 +29,7 @@ Requires [tectonic](https://tectonic-typesetting.dev/). The first run downloads 
 
 ## Cite
 
-Yugui Yu. *AI Is Always a Tool: Operational Autonomy and Practice Attribution*. Zenodo, v1.1.0. doi:[10.5281/zenodo.24744012](https://doi.org/10.5281/zenodo.24744012) (concept DOI; resolves to the latest version)
+Yugui Yu. *AI Is Always a Tool: Operational Autonomy and Practice Attribution*. Zenodo, v1.2.0. doi:[10.5281/zenodo.24744012](https://doi.org/10.5281/zenodo.24744012) (concept DOI; resolves to the latest version)
 
 ```bibtex
 @article{yu2026tool,
@@ -37,7 +37,7 @@ Yugui Yu. *AI Is Always a Tool: Operational Autonomy and Practice Attribution*. 
   title   = {AI Is Always a Tool: Operational Autonomy and Practice Attribution},
   journal = {Zenodo},
   year    = {2026},
-  version = {v1.1.0},
+  version = {v1.2.0},
   doi     = {10.5281/zenodo.24744012},
   url     = {https://doi.org/10.5281/zenodo.24744012}
 }
